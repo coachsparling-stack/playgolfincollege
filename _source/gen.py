@@ -427,7 +427,7 @@ perf_page('advisory','Advisory','$4,000',
 
 # Recruiting
 rec_prog = sec('165 players placed. 3 were my own kids.', '''<div class="two"><div><p class="lead">I have been on both sides of recruiting: as a college coach at Duke and Ohio State who received the emails and recruited Top 5 classes, and as a dad who walked all three of his kids into Division I golf. I know what gets a player noticed, what gets an email deleted, and what a coach is really asking when they call.</p>
-<p>College Recruiting is the recruiting process, run with me, for families who have development covered and want the college search done right.</p></div><img src="img/duke.jpg" alt="Brad Sparling celebrating with his Duke team" style="aspect-ratio:4/3;object-position:50% 40%"></div>''', 'College recruiting')
+<p>College Recruiting is the recruiting process, run with me, for families who have development covered and want the college search done right. New to this? Start with <a style="color:var(--gold);font-weight:600;text-decoration:none" href="/scholarships">how college golf scholarships really work &rarr;</a></p></div><img src="img/duke.jpg" alt="Brad Sparling celebrating with his Duke team" style="aspect-ratio:4/3;object-position:50% 40%"></div>''', 'College recruiting')
 rec_glance = sec('What we do together over 12 months.', items([
  ('Honest evaluation','Where your player really stands: scoring, stats, academics and how college coaches will see them. Which levels are realistic now, and which could be with work.'),
  ('School list','A list matched to your player\'s level, academics, goals and the kind of school they\'ll thrive at. Reach, match and safety, the way coaches think about it.'),
@@ -973,5 +973,6 @@ out=(_art_head(_ai_title,_ai_desc,SITE_URL+'/articles')+
   f'<section><div class="wrap"><ul class="art-list">{items_html}</ul></div></section>\n'+FOOT+'\n</body></html>')
 open(os.path.join(ROOT,'articles.html'),'w').write(out)
 print(f'articles built: {len(articles)}')
-import seo as _seo; _seo.apply(ROOT, extra_urls=[SITE_URL+'/articles']+[f"{SITE_URL}/articles/{a['slug']}" for a in articles])
+import search_pages as _sp; _sp_urls=_sp.build(globals())
+import seo as _seo; _seo.apply(ROOT, extra_urls=_sp_urls+[SITE_URL+'/articles']+[f"{SITE_URL}/articles/{a['slug']}" for a in articles])
 print('Built all pages.')

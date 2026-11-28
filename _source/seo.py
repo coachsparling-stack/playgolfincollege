@@ -12,7 +12,7 @@ PAGES = {
  'advisory':     ('Advisory Junior Golf Coaching for Families | Coach Brad Sparling',
                   'You run your junior golfer\'s plan with a monthly check-in from former Duke and Ohio State coach Brad Sparling. Practice Lab, tournament plan, parent guidance and recruiting roadmap. 20 families a year.',
                   'img/swing.jpg', '0.9'),
- 'recruiting':   ('College Golf Recruiting Help | Coach Brad Sparling',
+ 'recruiting':   ('College Golf Recruiting Help | Former Duke & Ohio State Coach | Play Golf In College',
                   'College golf recruiting, run with a coach who has placed 165+ players in college golf: school list, coach outreach, contact tracking and the final decision. Division I to Division III and NAIA.',
                   'img/shake.jpg', '0.9'),
  'teaching':     ('Junior Golf Lessons in Central Ohio | Coach Brad Sparling',
