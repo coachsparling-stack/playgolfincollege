@@ -6,7 +6,9 @@
 # Junior Golf Scoreboard signings list, classes 2023-2027 (see _source/data/signings-analysis.md). Swing speed: Brad's D1 benchmarks.
 import os
 
-KAJABI_FORM = 'https://www.lighthousegolfparent.com/forms/2149766365/embed.js'   # same list as the Letter sign-up
+# Kajabi forms (Dec 2026): each starts the Lighthouse Letter Welcome sequence (so they get the Letter) and adds a source tag.
+KAJABI_FORMS = {'reality-check': 2149804321,   # 'Reality Check Signup' -> tag Reality Check
+                'schedule-review': 2149804324} # 'Schedule Review Signup' -> tag Schedule Review
 FORMSPREE = 'https://formspree.io/f/xbggrkll'
 
 TOOLS_CSS = """
@@ -71,7 +73,8 @@ TOOLS_CSS = """
 @media(max-width:600px){.tool .card,.tool .hl,.tool .cta{padding:22px 18px}.tool table.lv{font-size:14.5px}.tool table.lv td,.tool table.lv th{padding:9px 5px}}
 """
 
-KAJABI_HTML = '<iframe name="kjSink" title="Newsletter signup" hidden tabindex="-1" style="display:none"></iframe><div hidden aria-hidden="true" id="kjBox"><script src="' + KAJABI_FORM + '"></script></div>'
+def KAJABI_HTML(name):
+    return '<iframe name="kjSink" title="Newsletter signup" hidden tabindex="-1" style="display:none"></iframe><div hidden aria-hidden="true" id="kjBox"><script src="https://www.lighthousegolfparent.com/forms/' + str(KAJABI_FORMS[name]) + '/embed.js"></script></div>'
 KAJABI_JS = """
 function kjJoin(n,m){ try{ var k=document.querySelector('#kjBox form'); if(!k) return false;
   k.querySelector('[name="form_submission[name]"]').value=n; k.querySelector('[name="form_submission[email]"]').value=m;
@@ -277,7 +280,7 @@ def _page(g, name, title, eyebrow, h1, sub, body, js):
   <p>{sub}</p>
 </div></header>
 <section><div class="wrap" style="padding-block:8px 64px"><div class="tool">{body}</div></div></section>
-{KAJABI_HTML}
+{KAJABI_HTML(name)}
 <script>{KAJABI_JS}{js}</script>
 {g["FOOT"]}
 </body></html>''')
