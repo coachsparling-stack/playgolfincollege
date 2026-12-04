@@ -626,7 +626,11 @@ function full(){
   else a+='<p>The AJGA still matters, but in the signings data, scoring differential lined up with where a player signed better than AJGA rank did. Lower the differential first.</p>';
   $('rcAjga').innerHTML=a;
   if(!isNaN(d.speed)){ $('rcSpeedC').classList.remove('hide');
-    $('rcSpeed').innerHTML='<p>'+Nm+'&rsquo;s driver club speed: <b>'+Math.round(d.speed)+' mph</b>. For reference, Trackman&rsquo;s tour averages are <b>115 mph</b> on the PGA Tour and <b>96 mph</b> on the LPGA Tour.</p><p>Speed is trainable. It&rsquo;s part of athlete development in my programs, along with sleep, nutrition and strength training, because the best junior golfers are athletes.</p>'; }
+    var sp=Math.round(d.speed), girl=d.gender==='Girl', med=girl?93:112, top=girl?96:115, dd=sp-med, cmp;
+    if(dd>=top-med) cmp=Nm+' is already swinging at top Division I speed.';
+    else if(dd>=0) cmp=Nm+' is at or above a typical Division I '+(girl?'women&rsquo;s':'men&rsquo;s')+' player, and '+(top-sp)+' mph from the top Division I level.';
+    else cmp=Nm+' is <b>'+(-dd)+' mph</b> below a typical Division I '+(girl?'women&rsquo;s':'men&rsquo;s')+' player.';
+    $('rcSpeed').innerHTML='<p>'+Nm+'&rsquo;s driver club speed: <b>'+sp+' mph</b>. '+cmp+'</p><p class="note">My benchmarks: a typical (median) Division I player swings about '+med+' mph. Top Division I players are close to the tour averages, which Trackman puts at '+top+' mph on the '+(girl?'LPGA':'PGA')+' Tour.</p><p>Speed is trainable. It&rsquo;s part of athlete development in my programs, along with sleep, nutrition and strength training, because the best junior golfers are athletes.</p>'; }
   if(!isNaN(d.gpa)){ $('rcGpaC').classList.remove('hide');
     $('rcGpa').innerHTML='<p>GPA: <b>'+d.gpa.toFixed(2)+'</b>. College coaches recruit students, not just scores. Build the school list on both: '+nm+'&rsquo;s level, academics, goals and the kind of school they&rsquo;ll thrive at.</p>'; }
 }
