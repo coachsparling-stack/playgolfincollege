@@ -64,6 +64,21 @@ RC_FORM = """
 """
 
 RC_RESULT = """
+<div id="rcGirlWait" class="hide">
+  <div class="hl"><div class="ey">The girls&rsquo; Reality Check</div><b class="big">Coming soon, and I want it to be right.</b>
+  <p>Girls&rsquo; signing numbers are different from boys&rsquo;, so I&rsquo;m running the same analysis on girls&rsquo; college signings before I give you a number. Leave your email and you&rsquo;ll be the first to know when it&rsquo;s ready.</p></div>
+  <div class="card gate">
+    <form class="fl-f" id="rcGMail" novalidate>
+      <input type="text" id="rcGN" placeholder="Your first name" autocomplete="given-name" aria-label="Your first name" required>
+      <input type="email" id="rcGE" placeholder="Your email" autocomplete="email" aria-label="Your email" required>
+      <button type="submit" class="btn gold">Tell me when it&rsquo;s ready</button>
+    </form>
+    <p class="note">You&rsquo;ll also get the Lighthouse Letter from me every Tuesday. Unsubscribe anytime.</p>
+    <p class="err" id="rcGErr"></p>
+    <p id="rcGDone" class="hide" style="font-weight:600;color:var(--gold)">You&rsquo;re on the list. Watch for the Lighthouse Letter on Tuesday.</p>
+    <p style="margin-top:16px">Want my honest read on your player now? <a href="/apply" style="color:var(--gold);font-weight:600;text-decoration:none">Tell me about your player &rarr;</a></p>
+  </div>
+</div>
 <div id="rcOut" class="hide">
   <div class="hl"><div class="ey">Your Reality Check</div><b class="big" id="rcHead"></b><p id="rcSub"></p></div>
   <div class="card gate" id="rcGate">
@@ -117,9 +132,18 @@ function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&am
 var D=null;
 $('rc').addEventListener('submit',function(e){
   e.preventDefault(); var err=$('rcErr'); err.style.display='none';
-  var name=$('rc_name').value.trim()||'Your player', diff=num($('rc_diff').value), last=num($('rc_last').value), speed=num($('rc_speed').value), stars=num($('rc_stars').value), gpa=num($('rc_gpa').value);
+  var name=$('rc_name').value.trim(), diff=num($('rc_diff').value), last=num($('rc_last').value), speed=num($('rc_speed').value), stars=num($('rc_stars').value), gpa=num($('rc_gpa').value);
   var grade=$('rc_grade').value, target=$('rc_target').value, gender=$('rc_gender').value;
-  if(!grade||!target||!gender||isNaN(diff)||diff<-12||diff>40){ err.textContent='Please fill in grade, gender, target level and a scoring differential (for example -1.5 or 3.2).'; err.style.display='inline'; return; }
+  var bad=[];
+  if(!name) bad.push('first name'); if(!gender) bad.push('boy or girl'); if(!grade) bad.push('grade'); if(!target) bad.push('goal');
+  if(isNaN(diff)||diff<-12||diff>40) bad.push('scoring differential now (e.g. -1.5 or 3.2)');
+  if(isNaN(last)||last<-12||last>40) bad.push('scoring differential a year ago');
+  if(isNaN(speed)||speed<50||speed>140) bad.push('driver club speed in mph');
+  if(isNaN(stars)||stars<0||stars>30) bad.push('AJGA Performance Stars (0 if none)');
+  if(isNaN(gpa)||gpa<0||gpa>5) bad.push('GPA');
+  if(bad.length){ err.innerHTML='To give you an honest answer I need every box. Please fill in: '+bad.join(', ')+'.'; err.style.display='block'; return; }
+  if(gender==='Girl'){ $('rcOut').classList.add('hide'); $('rcGirlWait').classList.remove('hide'); $('rcGirlWait').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  $('rcGirlWait').classList.add('hide');
   D={name:name,diff:diff,last:last,speed:speed,stars:stars,gpa:gpa,grade:grade,target:target,gender:gender};
   document.querySelectorAll('.pn').forEach(function(x){x.textContent=name==='Your player'?'your player':name;});
   var head, sub;
@@ -134,6 +158,11 @@ $('rc').addEventListener('submit',function(e){
   $('rcOut').classList.remove('hide'); $('rcOut').scrollIntoView({behavior:'smooth',block:'start'});
   try{ window.va && window.va('event',{name:'reality_check_run'}); }catch(x){}
 });
+$('rcGMail').addEventListener('submit',function(e){
+  e.preventDefault(); var n=$('rcGN').value.trim(), m=$('rcGE').value.trim(), er=$('rcGErr');
+  if(!n||!okEmail(m)){ er.textContent='Please enter your first name and a valid email.'; er.style.display='block'; return; }
+  er.style.display='none'; kjJoin(n,m); $('rcGMail').classList.add('hide'); $('rcGDone').classList.remove('hide');
+});
 $('rcMail').addEventListener('submit',function(e){
   e.preventDefault(); var n=$('rcN').value.trim(), m=$('rcE').value.trim(), er=$('rcMErr');
   if(!n||!okEmail(m)){ er.textContent='Please enter your first name and a valid email.'; er.style.display='block'; return; }
@@ -144,7 +173,7 @@ function full(){
   var d=D, nm=d.name==='Your player'?'your player':esc(d.name), Nm=esc(d.name);
   var rows=''; LV.forEach(function(l){ var gap=d.diff-l[2]; rows+='<tr'+(d.target===l[1]?' class="me"':'')+'><td>'+l[0]+'</td><td class="n">'+fmt(l[2])+'</td><td class="n">'+(gap>0.05?(Math.round(gap*10)/10).toFixed(1):'At or better')+'</td></tr>'; });
   $('rcRows').innerHTML=rows;
-  $('rcGirls').textContent = d.gender==='Girl' ? 'These numbers come from boys’ signings. Girls’ numbers are slightly different, but the gap and the pace still tell you a lot.' : 'Each level is about a stroke and a half to two strokes apart. In the class that just signed, not one boy worse than −1 signed with a power-conference school.';
+  $('rcGirls').textContent = 'Each level is about a stroke and a half to two strokes apart. In the class that just signed, not one boy worse than −1 signed with a power-conference school.';
   var yrs=YEARS[d.grade], p='';
   var ti=-1; LV.forEach(function(l,i){ if(d.target===l[1]) ti=i; });
   if(yrs===0){ p+='<p>'+Nm+' is a senior, so this is about the next few months, not years. Many players find their school in the spring or summer of senior year.</p>'; }
@@ -168,7 +197,8 @@ function full(){
   $('rcGr').textContent = g==='7th or younger' ? 'middle school' : g+' grade';
   $('rcTodo').innerHTML=TODO[key].map(function(t){return '<li>'+t.replace(/NAME/g,nm)+'</li>';}).join('');
   var a='';
-  if(!isNaN(d.stars)) a+='<p>'+Nm+' has <b>'+d.stars+'</b> AJGA Performance '+(d.stars===1?'Star':'Stars')+'. Most AJGA Opens fill through Performance Stars, and the cutoffs keep rising. Compare your stars to last year&rsquo;s cutoffs, leave a cushion, and plan to qualify when you&rsquo;re short.</p>';
+  if(d.stars===0) a+='<p>'+Nm+' doesn&rsquo;t have AJGA Performance Stars yet. Most AJGA Opens fill through Performance Stars, and the cutoffs keep rising. Earn stars early on state and regional tours.</p>';
+  else if(!isNaN(d.stars)) a+='<p>'+Nm+' has <b>'+d.stars+'</b> AJGA Performance '+(d.stars===1?'Star':'Stars')+'. Most AJGA Opens fill through Performance Stars, and the cutoffs keep rising. Compare your stars to last year&rsquo;s cutoffs, leave a cushion, and plan to qualify when you&rsquo;re short.</p>';
   else a+='<p>Most AJGA Opens fill through Performance Stars, and the cutoffs keep rising. Earn stars early on state and regional tours.</p>';
   if(d.diff<=-2.5) a+='<p>In the boys&rsquo; signings data, for players between about −2.5 and −4, a strong AJGA ranking went with more offers from the top programs. That&rsquo;s exposure: playing where the top coaches watch.</p>';
   else if(d.diff>-1) a+='<p>In the boys&rsquo; signings data, for players worse than −1, an AJGA ranking went with more Division I offers: those with one signed Division I about 47% of the time, against 17% without one. Being in those fields helps players get seen.</p>';
@@ -244,17 +274,17 @@ def build(g):
     grades = ['7th or younger', '8th', '9th', '10th', '11th', '12th']
     # Reality Check
     rc = (RC_FORM
-      .replace('__F_NAME__', fld('rc_name', "Player's first name", req=False))
+      .replace('__F_NAME__', fld('rc_name', "Player's first name"))
       .replace('__S_GENDER__', sel('rc_gender', 'Player', ['Boy', 'Girl']))
       .replace('__S_GRADE__', sel('rc_grade', 'Grade now', grades))
       .replace('__S_TARGET__', sel('rc_target', 'Goal', ['Power conference Division I', 'Other Division I', 'Division II', 'Division III', 'Not sure yet']))
       .replace('__F_DIFF__', fld('rc_diff', 'Scoring differential now', 'text', 'e.g. -1.5 or 3.2', 'from Junior Golf Scoreboard'))
-      .replace('__F_LAST__', fld('rc_last', 'Scoring differential a year ago', 'text', 'e.g. 1.8', 'optional', req=False))
-      .replace('__F_SPEED__', fld('rc_speed', 'Driver club speed (mph)', 'text', 'e.g. 108', 'optional', req=False))
-      .replace('__F_STARS__', fld('rc_stars', 'AJGA Performance Stars', 'text', 'e.g. 2', 'optional', req=False))
-      .replace('__F_GPA__', fld('rc_gpa', 'GPA', 'text', 'e.g. 3.6', 'optional', req=False)))
+      .replace('__F_LAST__', fld('rc_last', 'Scoring differential a year ago', 'text', 'e.g. 1.8', 'from Junior Golf Scoreboard'))
+      .replace('__F_SPEED__', fld('rc_speed', 'Driver club speed (mph)', 'text', 'e.g. 108', 'from a launch monitor'))
+      .replace('__F_STARS__', fld('rc_stars', 'AJGA Performance Stars', 'text', 'e.g. 2', '0 if none'))
+      .replace('__F_GPA__', fld('rc_gpa', 'GPA', 'text', 'e.g. 3.6')))
     intro = ('<p class="lead2" style="margin-top:0">I pulled every boy on the Junior Golf Scoreboard college signings list from 2023 through 2027: '
-             '1,888 players, and where each one signed. Enter your player&rsquo;s numbers and see, honestly, where they stand. Two minutes. Free.</p>')
+             '1,888 players, and where each one signed. Enter brief information about your player and in 2 minutes you&rsquo;ll see, honestly, where they stand. <b>FREE</b>.</p>')
     body = intro + '<div class="card">' + rc + '</div>' + RC_RESULT
     out = _page(g, 'reality-check', 'College Golf Reality Check', 'Free &middot; 2 minutes &middot; from Coach Spar',
                 'College Golf Reality Check',
