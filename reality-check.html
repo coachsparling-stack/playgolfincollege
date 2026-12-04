@@ -540,9 +540,8 @@ footer .social a{color:var(--navy);font-weight:600;text-decoration:none;border:1
     <div class="card"><h3>The AJGA</h3><div id="rcAjga"></div></div>
     <div class="card hide" id="rcSpeedC"><h3>Swing speed</h3><div id="rcSpeed"></div></div>
     <div class="card hide" id="rcGpaC"><h3>Grades</h3><div id="rcGpa"></div></div>
-    <div class="cta"><b>Want help with the part that earns the offer?</b>
-      <p>Tell me more about <span class="pn">your player</span>, and I&rsquo;ll show you how I can help. I read every one myself and reply within two working days.</p>
-      <div class="btns" style="margin-top:18px"><a class="btn gold" href="/apply">Tell me about your player</a></div>
+    <div class="cta"><b id="rcCtaH"></b><p id="rcCtaP"></p>
+      <div class="btns" style="margin-top:18px"><a class="btn gold" href="/apply" id="rcCtaB">Tell me about your player</a></div>
       <a class="more" href="/schedule-review">Planning 2027 tournaments? Get a free schedule review from me &rarr;</a>
     </div>
   </div>
@@ -613,6 +612,9 @@ function full(){
   var d=D, nm=d.name==='Your player'?'your player':esc(d.name), Nm=esc(d.name);
   var rows=''; LV.forEach(function(l){ var gap=d.diff-l[2]; rows+='<tr'+(d.target===l[1]?' class="me"':'')+'><td>'+l[0]+'</td><td class="n">'+fmt(l[2])+'</td><td class="n">'+(gap>0.05?(Math.round(gap*10)/10).toFixed(1):'At or better')+'</td></tr>'; });
   $('rcRows').innerHTML=rows;
+  $('rcCtaH').innerHTML='I could be the head coach of '+Nm+'&rsquo;s golf journey.';
+  $('rcCtaP').innerHTML=(HIS.charAt(0).toUpperCase()+HIS.slice(1))+' swing coach handles the swing. I handle the other 80%, including everything on that list above. Together we&rsquo;d build a plan so '+HE+' gets better, has fun, and realizes '+HIS+' dream.</p><p>Tell me about '+Nm+' and I&rsquo;ll get back to you within two days to see if we might be a good fit.';
+  $('rcCtaB').innerHTML='Tell me about '+Nm;
   $('rcDoor').innerHTML=[
     ['Fundamentals','Is '+Nm+'&rsquo;s game sound enough to hold up under pressure?'],
     ['Progression and development','Is '+HE+' getting better every year, with room to keep going?'],
