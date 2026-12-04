@@ -992,5 +992,6 @@ out=(_art_head(_ai_title,_ai_desc,SITE_URL+'/articles')+
 open(os.path.join(ROOT,'articles.html'),'w').write(out)
 print(f'articles built: {len(articles)}')
 import search_pages as _sp; _sp_urls=_sp.build(globals())
+import free_tools as _ft; _ft.build(globals())
 import seo as _seo; _seo.apply(ROOT, extra_urls=_sp_urls+[SITE_URL+'/articles']+[f"{SITE_URL}/articles/{a['slug']}" for a in articles])
 print('Built all pages.')
