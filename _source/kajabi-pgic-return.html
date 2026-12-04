@@ -1,5 +1,5 @@
 <!-- Lighthouse Golf Parent (Kajabi): send parents who came from playgolfincollege.com back to PGIC.
-     Paste once into Kajabi site-wide footer code. Only acts when the visitor arrived with ?from=pgic
+     Paste once at the end of Kajabi Settings > Site Details > Header Page Scripts. Only acts when the visitor arrived with ?from=pgic
      (the Diagnostic button on playgolfincollege.com/about). Everyone else sees the page unchanged. -->
 <style>.from-pgic #lpg-overlay,.from-pgic .diag-skip{display:none!important}.pgic-back{display:block;text-align:center;margin-top:14px;font-weight:600;color:#dfe3ec!important;text-decoration:underline}</style>
 <script>
@@ -36,9 +36,11 @@
       if(tx==='Back to Lighthouse Golf Parent'){ a.textContent='Back to Play Golf In College'; a.href=HOME; }
     });
   }
-  function run(){ swapReco(); swapVideoPage(); }
+  function run(){
+    swapReco(); swapVideoPage();
+    // The Diagnostic fills in its own text when it finishes, so re-apply ours after that.
+    try{ new MutationObserver(function(){ swapReco(); }).observe(document.body,{subtree:true,childList:true,characterData:true}); }catch(e){}
+  }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
-  // The Diagnostic fills in its own text when it finishes, so re-apply ours after that.
-  try{ new MutationObserver(function(){ swapReco(); }).observe(document.body,{subtree:true,childList:true,characterData:true}); }catch(e){}
 })();
 </script>
