@@ -224,6 +224,7 @@ SR_FORM = """
 <div class="row">__F_PLAYER__ __S_GRADE__</div>
 <div class="row">__S_GENDER__ __F_HOME__</div>
 <div class="row">__F_DIFF__ __F_STARS__</div>
+<div class="row">__F_BUDGET__ __S_TRAVEL__</div>
 __F_EVENTS__
 __F_GOAL__
 <p class="conf">I read every request myself and email your review back to you personally. You&rsquo;ll also get the Lighthouse Letter from me every Tuesday; unsubscribe anytime.</p>
@@ -242,15 +243,6 @@ fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'applicatio
  try{ window.va && window.va('event',{name:'schedule_review_request'}); }catch(x){}
 }).catch(function(){btn.disabled=false;btn.textContent=btn.getAttribute('data-label');err.textContent='Something went wrong sending this. Please try again in a minute.';err.style.display='inline';});});})();
 """
-SR_LOOKS = """<ul class="looks">
-<li><b>Does the course fit your player&rsquo;s game?</b> A long, demanding course can be the best thing that ever happened to a long hitter, and bury a short one.</li>
-<li><b>Is there a real chance to lower their scoring differential?</b> Some courses play easier than their rating, some harder. I look at what the field has actually shot there.</li>
-<li><b>Does it fit their calendar?</b> High school season, school, rest weeks. Tired kids don&rsquo;t play well, however good the field.</li>
-<li><b>Is it a reasonable trip?</b> Where the travel money is worth it, and where it isn&rsquo;t.</li>
-<li><b>Can they get in?</b> AJGA stars, rankings and qualifiers, and a plan for the events they&rsquo;re short for.</li>
-</ul>"""
-
-
 def _page(g, name, title, eyebrow, h1, sub, body, js):
     return (f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{title} · Play Golf In College</title>
@@ -299,12 +291,15 @@ def build(g):
       .replace('__S_GRADE__', sel('grade', 'Grade now', grades))
       .replace('__S_GENDER__', sel('gender', 'Player', ['Boy', 'Girl']))
       .replace('__F_HOME__', fld('home', 'Home city and state', ph='Where you drive from'))
-      .replace('__F_DIFF__', fld('diff', 'Scoring differential', ph='e.g. -1.5 or 3.2', hint='optional', req=False))
-      .replace('__F_STARS__', fld('stars', 'AJGA Performance Stars', ph='e.g. 2', hint='optional', req=False))
+      .replace('__F_DIFF__', fld('diff', 'Scoring differential', ph='e.g. -1.5 or 3.2', hint='from Junior Golf Scoreboard'))
+      .replace('__F_STARS__', fld('stars', 'AJGA Performance Stars', ph='e.g. 2', hint='0 if none'))
+      .replace('__F_BUDGET__', fld('budget', '2027 tournament budget', ph='e.g. $6,000', hint='a rough number is fine'))
+      .replace('__S_TRAVEL__', sel('travel', 'How far will you travel?', ['Drive only, up to 3 hours', 'Drive only, up to 5 hours', 'Drive, and fly for a few big events', 'Anywhere it makes sense']))
       .replace('__F_EVENTS__', fld('events', 'The 2027 events you&rsquo;re considering', kind='textarea', ph='One per line, with dates if you have them. A rough list is fine.'))
       .replace('__F_GOAL__', fld('goal', 'What is 2027 about for your player?', kind='textarea', ph='Getting recruited, earning AJGA stars, a state title, lowering their differential. Optional.', req=False)))
-    body = ('<div class="card"><h3>What I look at in every event</h3>' + SR_LOOKS + '</div>'
-            '<div class="card"><h2>Send me your schedule</h2>' + sr + '</div>')
+    body = ('<div class="card"><h2>Send me your schedule</h2>'
+            '<p class="lead2">I&rsquo;ll look at it the way I would as a college coach and as your player&rsquo;s development coach: does each event help them get better and get noticed?</p>'
+            + sr + '</div>')
     out = _page(g, 'schedule-review', 'Free 2027 Tournament Schedule Review', 'Free &middot; 20 families &middot; until January 15',
                 'Free 2027 Tournament Schedule Review',
                 'Send me your player&rsquo;s planned 2027 schedule. I&rsquo;ll send back what I&rsquo;d keep, cut and add, and why. Free for the first 20 families before January 15.',
