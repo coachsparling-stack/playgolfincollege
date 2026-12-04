@@ -305,7 +305,7 @@ footer .social a{color:var(--navy);font-weight:600;text-decoration:none;border:1
   <div class="btns"><a class="btn gold" href="/apply">Tell me about your player</a><a class="btn ghost" href="#programs">See the programs</a></div>
   <p class="reassure">Two minutes. I reply personally.</p>
   <a class="guar" href="/elite#guarantee"><span aria-hidden="true">&#10003;</span>Performance Coaching guarantee: do the work, get better.</a>
-  <ul class="proofrow"><li><b>2</b>NCAA titles</li><li><b>165+</b>in college golf</li><li class="p-desk"><b>95%+</b>earned offers</li><li><b>3 of 3</b>my kids played D1</li></ul>
+  <ul class="proofrow"><li><b>2</b>NCAA titles</li><li><b>167</b>in college golf</li><li class="p-desk"><b>95%+</b>earned offers</li><li><b>3 of 3</b>my kids played D1</li></ul>
 </div><div class="pic"><img src="img/champion.jpg" alt="Coach Spar with Meadow Tian, 2025 OHSAA girls state champion">
 <p class="cap">With Meadow Tian, 2025 OHSAA state champion.</p>
 <div class="letter-sign" id="letter">
@@ -338,6 +338,7 @@ footer .social a{color:var(--navy);font-weight:600;text-decoration:none;border:1
       <li>"Is our tournament schedule right, and are we spending money wisely?"</li>
     </ul>
     <p style="margin:14px 0 0"><a href="/questions" style="color:var(--gold);font-weight:600;text-decoration:none">See my answers to the questions parents ask &rarr;</a></p>
+    <p style="margin:8px 0 0"><a href="https://www.lighthousegolfparent.com/#screen-intro" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600;text-decoration:none">Wondering how you&rsquo;re doing as a golf parent? Take the free 3-minute Diagnostic &rarr;</a></p>
     <div class="answer"><strong>Every one has the same answer.</strong>Play Golf In College is the missing piece between the swing coach and your player's dream. I bring the player development, the performance coaching, the parent guidance and the recruiting, and I hold your player accountable to the plan, so your player gets better and your family enjoys the ride.</div>
     <div class="pq"><p>&ldquo;I've witnessed Coach Sparling transform my child from a young golfer into an elite competitor.&rdquo;</p><span><b>Bing Tian</b>, parent of Meadow Tian, State Champion, University of Illinois</span></div>
   </div>
@@ -398,7 +399,7 @@ footer .social a{color:var(--navy);font-weight:600;text-decoration:none;border:1
 </div></section>
 
 <section class="letter-sec"><div class="wrap" style="padding-block:8px 56px">
-<div class="lbox"><b>Not ready to apply? Start with the free Lighthouse Letter.</b><p>Every Tuesday: one update, one thought and one question for your family, from Coach Spar. Sign up and get the 10 Pillars of Golf Parenting guide free.</p>
+<div class="lbox"><b>Not ready to apply? Start with the free Lighthouse Letter.</b><p>Practical guidance for your family in your inbox every Tuesday, plus the 10 Pillars of Golf Parenting guide free when you sign up.</p>
 <form class="fl-f" id="alForm" novalidate>
 <input type="text" id="alName" placeholder="First name" autocomplete="given-name" aria-label="First name" required>
 <input type="email" id="alEmail" placeholder="Email" autocomplete="email" aria-label="Email" required>
@@ -407,6 +408,28 @@ footer .social a{color:var(--navy);font-weight:600;text-decoration:none;border:1
 <p class="fl-m" id="alMsg" role="status"></p>
 <iframe name="alSink" title="Newsletter signup" hidden tabindex="-1" style="display:none"></iframe>
 <div hidden aria-hidden="true" id="alKajabi"><script src="https://www.lighthousegolfparent.com/forms/2149766365/embed.js"></script></div>
+<script>
+(function(){
+  var f=document.getElementById('alForm'), msg=document.getElementById('alMsg'); if(!f) return;
+  var lb=f.closest('.lbox'); if(lb){ var hideLb=function(){ try{ if(/[?&]ll=1/.test(location.search)||localStorage.getItem('pgicLetterJoined')) lb.parentNode.removeChild(lb); }catch(x){} }; hideLb(); }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('alName').value.trim(), m=document.getElementById('alEmail').value.trim();
+    if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){msg.textContent='Please enter your first name and a valid email.';return;}
+    var k=document.querySelector('#alKajabi form');
+    if(!k){window.open('https://www.lighthousegolfparent.com/#letter','_blank');return;}
+    k.querySelector('[name="form_submission[name]"]').value=n;
+    k.querySelector('[name="form_submission[email]"]').value=m;
+    k.removeAttribute('data-parsley-validate');
+    k.target='alSink'; if(k.requestSubmit) k.requestSubmit(); else k.submit();
+    try{ localStorage.setItem('pgicLetterJoined','1'); }catch(x){}
+    f.style.display='none';
+    msg.textContent='Thanks, '+n+'! You’re in. Your first letter arrives Tuesday.';
+    var gb=document.createElement('a'); gb.href='/guides/10-pillars-of-golf-parenting.pdf'; gb.target='_blank'; gb.rel='noopener'; gb.textContent='Your free gift: The 10 Pillars of Golf Parenting →'; gb.style.cssText='display:block;margin-top:10px;color:var(--gold);font-weight:600;text-decoration:none'; msg.appendChild(document.createTextNode(' ')); msg.appendChild(gb);
+    var ab=document.createElement('a'); ab.href='/about'; ab.textContent='While you wait, meet Coach Spar →'; ab.style.cssText='display:block;margin-top:10px;color:var(--gold);font-weight:600;text-decoration:none'; msg.appendChild(document.createTextNode(' ')); msg.appendChild(ab);
+  });
+})();
+</script></div>
 <script>
 (function(){
   var f=document.getElementById('alForm'), msg=document.getElementById('alMsg'); if(!f) return;

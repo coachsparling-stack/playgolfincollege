@@ -17,6 +17,7 @@ EXTRA = """
 .ggroup h3{font-size:22px;display:flex;align-items:center;gap:10px}
 .ggroup h3::before{content:"";width:22px;height:3px;background:var(--gold);border-radius:2px}
 .ggroup .items{margin-top:14px}
+.phero p.diag{margin-top:16px;font-size:15.5px}.phero p.diag a{color:var(--gold2);font-weight:600;text-decoration:none}.phero p.diag a:hover{text-decoration:underline}
 .notinc{margin-top:26px;padding:16px 20px;border-left:3px solid var(--gold);background:var(--surface);font-size:16px;max-width:none}
 @media(max-width:820px){.phero .proofrow{grid-template-columns:repeat(3,1fr);gap:14px 12px}.phero .proofrow b{font-size:23px}.phero p.outcomes{font-size:16.5px}}
 .fl{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:10px;padding:30px}
@@ -161,6 +162,7 @@ LETTER_FORM = """<form class="fl-f" id="alForm" novalidate>
 <script>
 (function(){
   var f=document.getElementById('alForm'), msg=document.getElementById('alMsg'); if(!f) return;
+  var lb=f.closest('.lbox'); if(lb){ var hideLb=function(){ try{ if(/[?&]ll=1/.test(location.search)||localStorage.getItem('pgicLetterJoined')) lb.parentNode.removeChild(lb); }catch(x){} }; hideLb(); }
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var n=document.getElementById('alName').value.trim(), m=document.getElementById('alEmail').value.trim();
@@ -236,7 +238,7 @@ def page(fname, title, eyebrow, h1, sub, price, program_html, pay_html, tab1='Th
   <h1 style="margin-top:14px">{h1}</h1>
   {sub if sub.startswith("<p") else "<p>"+sub+"</p>"}
   {('<div class="price">'+price+'</div>') if price else ''}
-  <div class="btns">{btns if btns is not None else ('' if fname=='books' else ('<a class="btn gold" href="https://www.lighthousegolfparent.com" target="_blank" rel="noopener">Join Foundations</a>' if fname=='foundations' else '<a class="btn gold" href="/apply">Apply</a>'))}<a class="btn ghost" href="/">&larr; Back to home</a></div>{after_btns}
+  <div class="btns">{btns if btns is not None else ('' if fname=='books' else ('<a class="btn gold" href="https://www.lighthousegolfparent.com" target="_blank" rel="noopener">Join Foundations</a>' if fname=='foundations' else '<a class="btn gold" href="/apply">Apply</a>'))}</div>{after_btns}
 </div><div class="pic"><img src="{img_src}" alt="{HERO_ALT.get(fname,'')}" style="object-position:{img_pos}"></div></div></header>
 <section class="pane" id="program"><div class="wrap">{program_html}</div></section>
 {FOOT}
@@ -302,7 +304,7 @@ SEATS = sec("I've seen junior golf from every seat.", """<div class="seats4">
 <div><b>The parent</b><p>Raised three Division I golfers.</p></div>
 <div><b>High school coach</b><p>Head coach of Dublin Jerome: back-to-back state champions (2025, 2026) and #1 team in the nation.</p></div>
 <div><b>College coach</b><p>Two NCAA Championships at Duke. Top 5 recruiting classes at Duke and Ohio State.</p></div>
-<div><b>Recruiting expert</b><p>17 years with Play Golf In College. 165 players placed in college golf.</p></div>
+<div><b>Recruiting expert</b><p>17 years with Play Golf In College. 167 players placed in college golf.</p></div>
 </div><p style="margin-top:22px">For 25 years I've worked only with junior golfers and their families, and I've written four books on how to do it right.</p>""", 'Who is running the plan')
 
 GUAR_SEC = sec('Do the work. Get better. Guaranteed.', """<div class="two"><div><p class="lead"><b>30-Day Promise.</b> If the first 30 days aren't what I promised, you get a full refund. No questions asked.</p><p class="lead"><b>Performance Promise.</b> Follow the plan for 12 months. If your family doesn't see measurable improvement in all four areas, I'll coach you for another year, free.</p><p style="color:var(--quiet);font-size:14px">The plan: Practice Lab twice a week, the check-ins, tournament rounds tracked and Becoming Elite chapters completed. Measured against the baseline from your initial evaluation and a family survey at the start and end of the year. Full terms in the client agreement.</p></div>
@@ -347,6 +349,8 @@ def perf_page(fname, name, price, intro, tab3, recruiting_item, report_item, rhy
 <h3 style="margin-top:36px;font-size:22px">The questions every golf parent asks</h3>
 <ul class="qlist">""" + ''.join(f'<li><span>{i+1:02d}</span>"{q}"</li>' for i,q in enumerate(PERF_QUESTIONS)) + """</ul>
 <p style="margin-top:18px">You're not doing anything wrong. You've been handed a job nobody should do alone.</p>""", 'The biggest mistake in junior golf')
+    adv_intro = sec('The same plan as Elite. Your family runs it.', f"""<p class="lead">Most families build junior golf piece by piece, and nobody owns the whole plan. Advisory gives your family one plan for development, practice, tournaments, the mental game, recruiting and the golf parent. {intro}</p>
+<p style="margin-top:16px">It's the right fit for families who are organized and motivated, and want an expert checking the plan every month rather than running it every week.</p>""", 'How Advisory works')
     answer = sec('The missing piece: a Performance Director.', f"""<p class="lead">Think of me as the head coach of your player's junior golf journey. One plan for development, practice, tournaments, the mental game, recruiting and the golf parent, with everyone on the team pulling the same way. {intro}</p>""", 'The answer')
     glance = sec('The 80% the swing coach doesn\'t cover.', items([
       ('Family Golf Roadmap','Goals, responsibilities, standards and accountability, set together every year.'),
@@ -402,8 +406,8 @@ def perf_page(fname, name, price, intro, tab3, recruiting_item, report_item, rhy
     cta = f'<div class="sec"><div class="pq" style="margin:0 0 26px"><p>&ldquo;{q_}&rdquo;</p><span><b>{qn_}</b>, {qr_}</span></div>' + '<div class="answer" style="margin-top:0;padding:30px"><strong>Apply confidentially.</strong>' + name + ' Performance Coaching is limited to ' + CAP[fname].split()[0] + ' families a year, from anywhere. Tell me about your player and your family in a short, confidential application. I review every one personally and will be in touch about next steps.<div class="btns" style="margin-top:18px"><a class="btn gold" href="/apply">Apply for ' + name + '</a></div></div></div></div>'
     pay = paycard(price, 'per year · by application', f'Pay for {name}', fine, steps)
     h1_ = 'I run your player\'s plan. Every week, all year.' if name=='Elite' else 'You run the plan. I make sure it\'s the right one.'
-    extras = '<a class="pguar" href="#guarantee"><span aria-hidden="true">&#10003;</span>Do the work. Get better. Guaranteed.</a><ul class="proofrow"><li><b>2</b>NCAA titles</li><li><b>2</b>state titles</li><li><b>165+</b>in college golf</li><li><b>95%+</b>earned offers</li><li><b>3 of 3</b>my kids played D1</li></ul>'
-    page(fname, f'{name} Performance Coaching', f'{name} Performance Coaching &middot; {CAP[fname].split()[0]} families a year', h1_, '<p class="outcomes">Your player gets better. Your family has more fun and less stress. You find the right college.</p>', '', prog_intro+answer+glance+compare(name)+GUAR_SHORT+who+cta, pay, after_btns=extras)
+    extras = '<a class="pguar" href="#guarantee"><span aria-hidden="true">&#10003;</span>Do the work. Get better. Guaranteed.</a><ul class="proofrow"><li><b>2</b>NCAA titles</li><li><b>2</b>state titles</li><li><b>167</b>in college golf</li><li><b>95%+</b>earned offers</li><li><b>3 of 3</b>my kids played D1</li></ul>'
+    page(fname, f'{name} Performance Coaching', f'{name} Performance Coaching &middot; {CAP[fname].split()[0]} families a year', h1_, '<p class="outcomes">Your player gets better. Your family has more fun and less stress. You find the right college.</p>', '', (prog_intro+answer if name=='Elite' else adv_intro)+glance+compare(name)+GUAR_SHORT+who+cta, pay, after_btns=extras)
 
 REC_LIST = {
  'elite': ['A school list matched to your player\'s level, academics and goals','Coach outreach that gets answered, with letter and résumé templates','A running log of every contact and every response','A timeline that starts in 9th grade, so there\'s no panic junior year','Help evaluating visits, offers and the final decision'],
@@ -758,7 +762,7 @@ about_body = '''
 <div><b>The player</b><div><h4>Guilford College</h4><p>I played college golf at Guilford, which is where I learned what it takes to make a roster, hold a spot, and what nobody tells you before you get there.</p></div></div>
 <div><b>The teacher</b><div><h4>Duke University Golf Club</h4><p>My first job in golf was teaching, as a professional at Duke University Golf Club under PGA Master Professional Ed Ibarguen, a Golf Magazine Top 100 Instructor. Four years on the lesson tee, learning to teach people, not just golf. I still teach today, in Central Ohio, and it's still the part of the week I like best.</p></div></div>
 <div><b>The college coach</b><div><h4>Duke University, then Ohio State</h4><p>At Duke I went from assistant to associate head coach to interim head coach, working under Hall of Fame coaches Rod Myers and Dan Brooks. I was part of two NCAA Championships and programs that produced 14 All-Americans, two National Players of the Year and an NCAA individual champion. I recruited Top 5 classes. Then Ohio State, as associate head coach under Jim Brown. Five years of reading the emails, evaluating the recruits, and making roster decisions from the other side of the table.</p></div></div>
-<div><b>The recruiter</b><div><h4>Play Golf In College, 2009</h4><p>I founded PGIC to give families the insider's view of recruiting that I'd had as a coach. Seventeen years later, more than 165 players placed in college golf, with 95% of our players receiving offers, at schools from Duke, Ohio State, Texas, Tennessee, TCU and Miami of Ohio to Harvard, Columbia, Penn and Georgetown. Along the way PGIC grew from a recruiting service into development, performance coaching and parent guidance, because recruiting is the last step of a long process and families needed help with the whole thing.</p></div></div>
+<div><b>The recruiter</b><div><h4>Play Golf In College, 2009</h4><p>I founded PGIC to give families the insider's view of recruiting that I'd had as a coach. Seventeen years later, 167 players placed in college golf, with 95% of our players receiving offers, at schools from Duke, Ohio State, Texas, Tennessee, TCU and Miami of Ohio to Harvard, Columbia, Penn and Georgetown. Along the way PGIC grew from a recruiting service into development, performance coaching and parent guidance, because recruiting is the last step of a long process and families needed help with the whole thing.</p></div></div>
 <div><b>The high school coach</b><div><h4>Dublin Jerome, since 2024</h4><p>I coach Dublin Jerome in addition to running Play Golf In College. In 2025 we won the Ohio Division I state championship and finished the season ranked #1 in the country. In 2026 we won it again, with what was statistically the best team in Ohio high school history. Across my career I've worked with 20 OHSAA individual state champions. Coaching a team every fall keeps me current with today's players and today's recruiting, and it makes me a better coach for every family I work with.</p></div></div>
 <div><b>The author</b><div><h4>Four books</h4><p><i>Becoming Elite</i>, the complete guide to junior golf, college golf and life. <i>The Lighthouse Golf Parent</i>, the junior golf parenting playbook. <i>Start Here</i>, the top 50 mistakes in junior golf. <i>Building Elite Programs</i>, for coaches. They are the curriculum behind everything I do with families.</p></div></div>
 </div></div>
@@ -859,7 +863,7 @@ f_letter = """<div class="sec" id="letter"><div class="fl">
   });
 })();
 </script>"""
-page('foundations','Foundations','Foundations · Lighthouse Golf Parent','The right way for any junior golf parent to start.','A year-long membership with all four of my books, the 10 Pillars framework, the scripts and templates, the Parent Assessment and a members newsletter. You run the plan; everything you need is inside.','', f_prog+f_who+f_letter+f_cta, '')
+page('foundations','Foundations','Foundations · Lighthouse Golf Parent','The right way for any junior golf parent to start.','A year-long membership with all four of my books, the 10 Pillars framework, the scripts and templates, the Parent Assessment and a members newsletter. You run the plan; everything you need is inside.','', f_prog+f_who+f_letter+f_cta, '', after_btns='<p class="diag"><a href="https://www.lighthousegolfparent.com/#screen-intro" target="_blank" rel="noopener">Not sure where to start? Take the free 3-minute Golf Parent Diagnostic &rarr;</a></p>')
 
 # Standalone Lighthouse Letter sign-up: playgolfincollege.com/letter (no # in the link, so it works from Instagram and X)
 _lp = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -900,7 +904,7 @@ out = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="v
  '  <p class="quote">"The book that every parent of an aspiring junior golfer needs to read. The ultimate guide for any family raising a junior golfer."</p>\n'
  '  <div class="who">Ed Ibarguen<small>PGA Master Professional \u00b7 Duke University Golf Club \u00b7 Golf Magazine Top 100 Instructor \u00b7 on <i>The Lighthouse Golf Parent</i></small></div>\n'
  '</div><div class="pic"><img src="img/coaches.jpg" alt="Coach Spar with his players" style="object-position:50% 35%"></div></div></header>\n'
- '<section><div class="wrap" style="padding-block:8px 56px">'+inner_groups+'<div class="sec">'+LETTER_BOX+'</div></div></section>\n'+FOOT+'\n</body></html>')
+ '<section><div class="wrap" style="padding-block:8px 56px">'+inner_groups+'<div class="sec">'+LETTER_BOX+'</div><div class="sec"><div class="answer" style="margin-top:0;padding:30px"><strong>Ready to talk about your player?</strong>Tell me about your player in a short, confidential application. I read every one myself and reply within two working days.<div class="btns" style="margin-top:18px"><a class="btn gold" href="/apply">Tell me about your player</a></div></div></div></div></section>\n'+FOOT+'\n</body></html>')
 open(os.path.join(ROOT,'testimonials.html'),'w').write(out)
 print('testimonials built')
 
