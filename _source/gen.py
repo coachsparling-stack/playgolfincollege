@@ -434,7 +434,7 @@ rec_glance = sec('What we do together over 12 months.', items([
  ('Coach outreach','Letters, a golf résumé and a swing video that get answered. I review every message before it goes out.'),
  ('Contact log','A running log of every email, call, camp and visit, and every response, so nothing slips.'),
  ('Timeline','A plan from 9th grade through signing, built around the NCAA calendar, so there\'s no panic junior year.'),
- ('Tournament schedule','Events chosen for exposure and ranking, not just convenience.'),
+ ('Tournament schedule','Events chosen where your player can score, get in and be seen, with time to recover and improve in between. <a style="color:var(--gold);font-weight:600;text-decoration:none" href="/articles/stop-chasing-strong-fields">How I pick events &rarr;</a>'),
  ('Visits and offers','How to prepare for visits, what to ask, how to read an offer, and how to compare them.'),
  ('The decision','Help weighing fit, money, academics and golf, and handling the conversations with coaches at the end.')]) + '<h3 style="margin-top:40px;font-size:24px">The rhythm</h3>' + rhythm([('Monthly','A recruiting call with the player and parents.'),('As needed','Review of every email and message before it goes to a coach.'),('Each season','Schedule and target-list update.'),('Signing','Guidance through visits, offers and the final decision.')]), 'The program')
 rec_who = sec('Who it\'s for', check(['<b>High school golfers</b> who want to play college golf at any level, Division I to Division III and NAIA.','<b>Families starting in 9th or 10th grade.</b> Earlier is better, and it\'s rarely too late.','<b>Players who already have a development plan</b> and a swing coach, and want the recruiting piece handled by someone who has done it 167 times.']) + '<p style="margin-top:22px">If you also want the development plan, Practice Lab and weekly coaching, look at Elite, which includes recruiting.</p>')
@@ -889,6 +889,11 @@ ART_CSS = """
 .art h4{font-family:var(--display);font-size:23px;color:var(--navy);margin:32px 0 10px;line-height:1.25}
 .art ul,.art ol{margin:0 0 18px;padding-left:24px}.art li{margin-bottom:8px}
 .art a{color:var(--gold);font-weight:600}
+.art table{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:16px}
+.art th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:700}
+.art td{padding:10px 14px;border-bottom:1px solid var(--rule)}
+.art tbody tr:nth-child(odd) td{background:var(--surface)}
+.art td:not(:first-child),.art th:not(:first-child){text-align:center}
 .art-cta{max-width:720px;margin:10px auto 56px;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:10px;padding:24px 26px}
 .art-cta b{font-family:var(--display);font-size:22px;color:var(--navy);display:block}
 .art-cta p{margin:8px 0 14px;max-width:none}
