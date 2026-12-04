@@ -93,11 +93,10 @@ RC_RESULT = """
     <div class="card"><h3>The pace</h3><div id="rcPace"></div></div>
     <div class="card"><h3>What to do in <span id="rcGr"></span></h3><ol class="todo" id="rcTodo"></ol></div>
     <div class="card"><h3>The AJGA</h3><div id="rcAjga"></div></div>
-    <div class="card hide" id="rcSpeedC"><h3>Swing speed</h3><div id="rcSpeed"></div></div>
+    <div class="card"><h3>The right tournament schedule</h3><div id="rcSched"></div></div>
     <div class="card hide" id="rcGpaC"><h3>Grades</h3><div id="rcGpa"></div></div>
     <div class="cta"><b id="rcCtaH"></b><p id="rcCtaP"></p>
       <div class="btns" style="margin-top:18px"><a class="btn gold" href="/apply" id="rcCtaB">Tell me about your player</a></div>
-      <a class="more" href="/schedule-review">Planning 2027 tournaments? Get a free schedule review from me &rarr;</a>
     </div>
   </div>
 </div>
@@ -157,12 +156,12 @@ $('rcMail').addEventListener('submit',function(e){
   $('rcFull').classList.remove('hide'); $('rcFull').scrollIntoView({behavior:'smooth',block:'start'});
 });
 function full(){
-  var HIS=D.gender==='Girl'?'her':'his', HE=D.gender==='Girl'?'she':'he';
+  var HIS=D.gender==='Girl'?'her':'his', HE=D.gender==='Girl'?'she':'he', HIM=D.gender==='Girl'?'her':'him';
   var d=D, nm=d.name==='Your player'?'your player':esc(d.name), Nm=esc(d.name);
   var rows=''; LV.forEach(function(l){ var gap=d.diff-l[2]; rows+='<tr'+(d.target===l[1]?' class="me"':'')+'><td>'+l[0]+'</td><td class="n">'+fmt(l[2])+'</td><td class="n">'+(gap>0.05?(Math.round(gap*10)/10).toFixed(1):'At or better')+'</td></tr>'; });
   $('rcRows').innerHTML=rows;
   $('rcCtaH').innerHTML='I could be the head coach of '+Nm+'&rsquo;s golf journey.';
-  $('rcCtaP').innerHTML=(HIS.charAt(0).toUpperCase()+HIS.slice(1))+' swing coach handles the swing. I handle the other 80%, including everything on that list above. Together we&rsquo;d build a plan so '+HE+' gets better, has fun, and realizes '+HIS+' dream.</p><p>Tell me about '+Nm+' and I&rsquo;ll get back to you within two days to see if we might be a good fit.';
+  $('rcCtaP').innerHTML=(HIS.charAt(0).toUpperCase()+HIS.slice(1))+' swing coach handles the swing. I handle the other 80%: everything college coaches look for beyond the number. Together we&rsquo;d build a plan so '+HE+' gets better, has fun, and realizes '+HIS+' dream.</p><p>Tell me about '+Nm+' and I&rsquo;ll get back to you within two working days to see if we might be a good fit.';
   $('rcCtaB').innerHTML='Tell me about '+Nm;
   $('rcDoor').innerHTML=[
     ['Fundamentals','Is '+Nm+'&rsquo;s game sound enough to hold up under pressure?'],
@@ -209,12 +208,13 @@ function full(){
   else if(d.diff>-1) a+='<p>In the boys&rsquo; signings data, for players worse than −1, an AJGA ranking went with more Division I offers: those with one signed Division I about 47% of the time, against 17% without one. Being in those fields helps players get seen.</p>';
   else a+='<p>The AJGA still matters, but in the signings data, scoring differential lined up with where a player signed better than AJGA rank did. Lower the differential first.</p>';
   $('rcAjga').innerHTML=a;
-  if(!isNaN(d.speed)){ $('rcSpeedC').classList.remove('hide');
-    var sp=Math.round(d.speed), girl=d.gender==='Girl', med=girl?93:112, top=girl?96:115, dd=sp-med, cmp;
-    if(dd>=top-med) cmp=Nm+' is already swinging at top Division I speed.';
-    else if(dd>=0) cmp=Nm+' is at or above a typical Division I '+(girl?'women&rsquo;s':'men&rsquo;s')+' player, and '+(top-sp)+' mph from the top Division I level.';
-    else cmp=Nm+' is <b>'+(-dd)+' mph</b> below a typical Division I '+(girl?'women&rsquo;s':'men&rsquo;s')+' player.';
-    $('rcSpeed').innerHTML='<p>'+Nm+'&rsquo;s driver club speed: <b>'+sp+' mph</b>. '+cmp+'</p><p class="note">My benchmarks: a typical (median) Division I player swings about '+med+' mph. Top Division I players are close to the tour averages, which Trackman puts at '+top+' mph on the '+(girl?'LPGA':'PGA')+' Tour.</p><p>Speed is trainable. It&rsquo;s part of athlete development in my programs, along with sleep, nutrition and strength training, because the best junior golfers are athletes.</p>'; }
+  $('rcSched').innerHTML='<p>Where '+Nm+' plays matters as much as how much. The right schedule helps '+HIM+' develop and gets '+HIM+' seen by the right coaches. The wrong one costs money, confidence and strokes.</p>'+
+    '<ul class="looks">'+
+    '<li><b>Pick courses, not fields.</b> Choose courses that fit '+HIS+' game, where '+HE+' has a real chance to lower '+HIS+' scoring differential. Strength of field is the wrong place to start.</li>'+
+    '<li><b>One stretch in five.</b> About one event in five should be a stretch: a stronger field, in front of the coaches '+HE+' wants to play for.</li>'+
+    '<li><b>Leave room to get better.</b> Time to recover and train between events. Tired kids don&rsquo;t play well, however good the field.</li>'+
+    '<li><b>Make sure '+HE+' can get in.</b> AJGA stars, rankings and qualifiers decide who plays where. Plan for the events '+HE+'&rsquo;s short for.</li>'+
+    '</ul><p><a href="/schedule-review" style="color:var(--gold);font-weight:600;text-decoration:none">Want my eyes on '+Nm+'&rsquo;s 2027 schedule? Free for the first 20 families before January 15 &rarr;</a></p>';
   if(!isNaN(d.gpa)){ $('rcGpaC').classList.remove('hide');
     $('rcGpa').innerHTML='<p>GPA: <b>'+d.gpa.toFixed(2)+'</b>. College coaches recruit students, not just scores. Build the school list on both: '+nm+'&rsquo;s level, academics, goals and the kind of school '+HE+'&rsquo;ll thrive at.</p>'; }
 }
