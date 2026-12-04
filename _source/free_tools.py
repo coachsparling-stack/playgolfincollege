@@ -3,7 +3,7 @@
 #   /reality-check    College Golf Reality Check: instant personal report, full report after name + email (Kajabi Letter list)
 #   /schedule-review  Free 2027 Tournament Schedule Review: request goes to Formspree (Brad's inbox) + Kajabi Letter list
 # Numbers in the Reality Check come from Brad's article "Stop Chasing Strong Fields" (Dec 4, 2026):
-# 1,888 boys' signings on the Junior Golf Scoreboard list, 2023-2027. Swing speed reference: Trackman tour averages.
+# Junior Golf Scoreboard signings list, classes 2023-2027 (see _source/data/signings-analysis.md). Swing speed: Brad's D1 benchmarks.
 import os
 
 KAJABI_FORM = 'https://www.lighthousegolfparent.com/forms/2149766365/embed.js'   # same list as the Letter sign-up
@@ -64,21 +64,6 @@ RC_FORM = """
 """
 
 RC_RESULT = """
-<div id="rcGirlWait" class="hide">
-  <div class="hl"><div class="ey">The girls&rsquo; Reality Check</div><b class="big">Coming soon, and I want it to be right.</b>
-  <p>Girls&rsquo; signing numbers are different from boys&rsquo;, so I&rsquo;m running the same analysis on girls&rsquo; college signings before I give you a number. Leave your email and you&rsquo;ll be the first to know when it&rsquo;s ready.</p></div>
-  <div class="card gate">
-    <form class="fl-f" id="rcGMail" novalidate>
-      <input type="text" id="rcGN" placeholder="Your first name" autocomplete="given-name" aria-label="Your first name" required>
-      <input type="email" id="rcGE" placeholder="Your email" autocomplete="email" aria-label="Your email" required>
-      <button type="submit" class="btn gold">Tell me when it&rsquo;s ready</button>
-    </form>
-    <p class="note">You&rsquo;ll also get the Lighthouse Letter from me every Tuesday. Unsubscribe anytime.</p>
-    <p class="err" id="rcGErr"></p>
-    <p id="rcGDone" class="hide" style="font-weight:600;color:var(--gold)">You&rsquo;re on the list. Watch for the Lighthouse Letter on Tuesday.</p>
-    <p style="margin-top:16px">Want my honest read on your player now? <a href="/apply" style="color:var(--gold);font-weight:600;text-decoration:none">Tell me about your player &rarr;</a></p>
-  </div>
-</div>
 <div id="rcOut" class="hide">
   <div class="hl"><div class="ey">Your Reality Check</div><b class="big" id="rcHead"></b><p id="rcSub"></p></div>
   <div class="card gate" id="rcGate">
@@ -94,7 +79,7 @@ RC_RESULT = """
   </div>
   <div id="rcFull" class="hide">
     <div class="card"><h3>Where <span class="pn">your player</span> stands at every level</h3>
-      <p>Typical scoring differential at signing, from 1,888 college signings (Junior Golf Scoreboard, classes of 2023 to 2027).</p>
+      <p>Typical (median) scoring differential at signing, from <span id="rcCap"></span> college signings on the Junior Golf Scoreboard list, classes of 2023 to 2027.</p>
       <table class="lv"><tr><th>Level</th><th style="text-align:right">Typical at signing</th><th style="text-align:right">Strokes to go</th></tr><tbody id="rcRows"></tbody></table>
       <p class="note" id="rcGirls"></p>
     </div>
@@ -114,7 +99,9 @@ RC_RESULT = """
 
 RC_JS = r"""
 (function(){
-var LV=[['Power conference Division I (SEC, ACC, Big Ten, Big 12)','Power conference Division I',-4.2],['Other Division I','Other Division I',-2.0],['Division II','Division II',0.2],['Division III','Division III',0.8]];
+var LVB=[['Power conference Division I (SEC, ACC, Big Ten, Big 12)','Power conference Division I',-4.2],['Other Division I','Other Division I',-2.0],['Division II','Division II',0.2],['Division III','Division III',0.8]];
+var LVG=[['Power conference Division I (SEC, ACC, Big Ten, Big 12)','Power conference Division I',-3.6],['Other Division I','Other Division I',0.0],['Division III','Division III',3.0],['Division II','Division II',3.4]];
+var LV=LVB, NSIG='1,919', WHO='boys';
 var YEARS={'7th or younger':5,'8th':4,'9th':3,'10th':2,'11th':1,'12th':0};
 var TODO={
  young:['Start a plan now. Middle school is the best time to start one, and earlier is better.','Pick events where NAME can lower their scoring differential, not the ones with the strongest fields.','Earn AJGA Performance Stars early on state and regional tours. The cutoffs keep rising.'],
@@ -142,8 +129,7 @@ $('rc').addEventListener('submit',function(e){
   if(isNaN(stars)||stars<0||stars>30) bad.push('AJGA Performance Stars (0 if none)');
   if(isNaN(gpa)||gpa<0||gpa>5) bad.push('GPA');
   if(bad.length){ err.innerHTML='To give you an honest answer I need every box. Please fill in: '+bad.join(', ')+'.'; err.style.display='block'; return; }
-  if(gender==='Girl'){ $('rcOut').classList.add('hide'); $('rcGirlWait').classList.remove('hide'); $('rcGirlWait').scrollIntoView({behavior:'smooth',block:'start'}); return; }
-  $('rcGirlWait').classList.add('hide');
+  if(gender==='Girl'){ LV=LVG; NSIG='1,208'; WHO='girls'; } else { LV=LVB; NSIG='1,919'; WHO='boys'; }
   D={name:name,diff:diff,last:last,speed:speed,stars:stars,gpa:gpa,grade:grade,target:target,gender:gender};
   document.querySelectorAll('.pn').forEach(function(x){x.textContent=name==='Your player'?'your player':name;});
   var head, sub;
@@ -153,15 +139,10 @@ $('rc').addEventListener('submit',function(e){
     else { head=esc(name)+' is already at the typical '+LN(ti)+' signing level.'; }
   } else { var best=0, bd=99; LV.forEach(function(l,i){ var d=Math.abs(diff-l[2]); if(d<bd){bd=d;best=i;} });
     head='Today, '+(name==='Your player'?'your player':esc(name))+'&rsquo;s scoring differential is closest to the typical '+LN(best)+' signing level.'; }
-  sub='Scoring differential '+fmt(diff)+', against 1,888 real college signings. The full report shows every level, the pace '+(name==='Your player'?'your player':esc(name))+' needs, and what to do this year.';
+  sub='Scoring differential '+fmt(diff)+', against '+NSIG+' real college signings of '+WHO+'. The full report shows every level, the pace '+(name==='Your player'?'your player':esc(name))+' needs, and what to do this year.';
   $('rcHead').innerHTML=head; $('rcSub').innerHTML=sub;
   $('rcOut').classList.remove('hide'); $('rcOut').scrollIntoView({behavior:'smooth',block:'start'});
   try{ window.va && window.va('event',{name:'reality_check_run'}); }catch(x){}
-});
-$('rcGMail').addEventListener('submit',function(e){
-  e.preventDefault(); var n=$('rcGN').value.trim(), m=$('rcGE').value.trim(), er=$('rcGErr');
-  if(!n||!okEmail(m)){ er.textContent='Please enter your first name and a valid email.'; er.style.display='block'; return; }
-  er.style.display='none'; kjJoin(n,m); $('rcGMail').classList.add('hide'); $('rcGDone').classList.remove('hide');
 });
 $('rcMail').addEventListener('submit',function(e){
   e.preventDefault(); var n=$('rcN').value.trim(), m=$('rcE').value.trim(), er=$('rcMErr');
@@ -173,7 +154,8 @@ function full(){
   var d=D, nm=d.name==='Your player'?'your player':esc(d.name), Nm=esc(d.name);
   var rows=''; LV.forEach(function(l){ var gap=d.diff-l[2]; rows+='<tr'+(d.target===l[1]?' class="me"':'')+'><td>'+l[0]+'</td><td class="n">'+fmt(l[2])+'</td><td class="n">'+(gap>0.05?(Math.round(gap*10)/10).toFixed(1):'At or better')+'</td></tr>'; });
   $('rcRows').innerHTML=rows;
-  $('rcGirls').textContent = 'Each level is about a stroke and a half to two strokes apart. In the class that just signed, not one boy worse than −1 signed with a power-conference school.';
+  $('rcCap').textContent = NSIG+' '+WHO+'\u2019';
+  $('rcGirls').textContent = d.gender==='Girl' ? 'Girls\u2019 numbers are different from boys\u2019: the gap between power-conference and other Division I schools is bigger, and Division III signings came in slightly better than Division II.' : 'Each level is about a stroke and a half to two strokes apart. In the class that just signed, not one boy worse than \u22121 signed with a power-conference school.';
   var yrs=YEARS[d.grade], p='';
   var ti=-1; LV.forEach(function(l,i){ if(d.target===l[1]) ti=i; });
   if(yrs===0){ p+='<p>'+Nm+' is a senior, so this is about the next few months, not years. Many players find their school in the spring or summer of senior year.</p>'; }
@@ -200,7 +182,8 @@ function full(){
   if(d.stars===0) a+='<p>'+Nm+' doesn&rsquo;t have AJGA Performance Stars yet. Most AJGA Opens fill through Performance Stars, and the cutoffs keep rising. Earn stars early on state and regional tours.</p>';
   else if(!isNaN(d.stars)) a+='<p>'+Nm+' has <b>'+d.stars+'</b> AJGA Performance '+(d.stars===1?'Star':'Stars')+'. Most AJGA Opens fill through Performance Stars, and the cutoffs keep rising. Compare your stars to last year&rsquo;s cutoffs, leave a cushion, and plan to qualify when you&rsquo;re short.</p>';
   else a+='<p>Most AJGA Opens fill through Performance Stars, and the cutoffs keep rising. Earn stars early on state and regional tours.</p>';
-  if(d.diff<=-2.5) a+='<p>In the boys&rsquo; signings data, for players between about −2.5 and −4, a strong AJGA ranking went with more offers from the top programs. That&rsquo;s exposure: playing where the top coaches watch.</p>';
+  if(d.gender==='Girl') a+='';
+  else if(d.diff<=-2.5) a+='<p>In the boys&rsquo; signings data, for players between about −2.5 and −4, a strong AJGA ranking went with more offers from the top programs. That&rsquo;s exposure: playing where the top coaches watch.</p>';
   else if(d.diff>-1) a+='<p>In the boys&rsquo; signings data, for players worse than −1, an AJGA ranking went with more Division I offers: those with one signed Division I about 47% of the time, against 17% without one. Being in those fields helps players get seen.</p>';
   else a+='<p>The AJGA still matters, but in the signings data, scoring differential lined up with where a player signed better than AJGA rank did. Lower the differential first.</p>';
   $('rcAjga').innerHTML=a;
@@ -229,7 +212,7 @@ __F_GOAL__
 <p class="conf">I read every request myself and email your review back to you personally. You&rsquo;ll also get the Lighthouse Letter from me every Tuesday; unsubscribe anytime.</p>
 <div class="submit"><button class="btn gold" type="submit" data-label="Send my schedule">Send my schedule</button><span class="err" id="srErr">Please fill in the required fields.</span></div>
 </form>
-<div class="done" id="srDone"><b>Got it. Your schedule is in my inbox.</b><p>I&rsquo;ll go through it myself and email you what I&rsquo;d keep, cut and add, and why.</p><p style="margin-top:10px">While you wait, run the free <a href="/reality-check" style="color:var(--gold2)">College Golf Reality Check</a> to see where your player stands against 1,888 college signings.</p><p style="margin-top:14px">Coach Spar</p></div>
+<div class="done" id="srDone"><b>Got it. Your schedule is in my inbox.</b><p>I&rsquo;ll go through it myself and email you what I&rsquo;d keep, cut and add, and why.</p><p style="margin-top:10px">While you wait, run the free <a href="/reality-check" style="color:var(--gold2)">College Golf Reality Check</a> to see where your player stands against more than 3,100 college signings.</p><p style="margin-top:14px">Coach Spar</p></div>
 """
 SR_JS = r"""
 (function(){var f=document.getElementById('sr');f.addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('srErr');var btn=f.querySelector('button[type=submit]');
@@ -283,12 +266,12 @@ def build(g):
       .replace('__F_SPEED__', fld('rc_speed', 'Driver club speed (mph)', 'text', 'e.g. 108', 'from a launch monitor'))
       .replace('__F_STARS__', fld('rc_stars', 'AJGA Performance Stars', 'text', 'e.g. 2', '0 if none'))
       .replace('__F_GPA__', fld('rc_gpa', 'GPA', 'text', 'e.g. 3.6')))
-    intro = ('<p class="lead2" style="margin-top:0">I pulled every boy on the Junior Golf Scoreboard college signings list from 2023 through 2027: '
-             '1,888 players, and where each one signed. Enter brief information about your player and in 2 minutes you&rsquo;ll see, honestly, where they stand. <b>FREE</b>.</p>')
+    intro = ('<p class="lead2" style="margin-top:0">I pulled every player on the Junior Golf Scoreboard college signings list for the classes of 2023 through 2027: '
+             '1,919 boys and 1,208 girls, the scoring differential each one had when they signed, and where they went. Enter brief information about your player and in 2 minutes you&rsquo;ll see, honestly, where they stand. <b>FREE</b>.</p>')
     body = intro + '<div class="card">' + rc + '</div>' + RC_RESULT
     out = _page(g, 'reality-check', 'College Golf Reality Check', 'Free &middot; 2 minutes &middot; from Coach Spar',
                 'College Golf Reality Check',
-                'Where does your player really stand? Compare them with 1,888 real college signings, from a former Duke and Ohio State coach who has placed 167 players in college golf.',
+                'Where does your player really stand? Compare them with more than 3,100 real college signings, from a former Duke and Ohio State coach who has placed 167 players in college golf.',
                 body, RC_JS)
     open(os.path.join(root, 'reality-check.html'), 'w').write(out)
     # Schedule Review

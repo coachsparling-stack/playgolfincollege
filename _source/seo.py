@@ -43,7 +43,7 @@ PAGES = {
                   'Tell Coach Brad Sparling about your junior golfer in a short, confidential application. He reads every one personally and replies within two working days.',
                   'img/share.jpg', '0.6'),
  'reality-check': ('College Golf Reality Check: Where Does Your Junior Golfer Stand? | Coach Brad Sparling',
-                  'Free: compare your junior golfer with 1,888 real college golf signings. See the gap to each level, the pace needed and what to do this year, from former Duke and Ohio State coach Brad Sparling.',
+                  'Free: compare your junior golfer with more than 3,100 real college golf signings, boys and girls. See the gap to each level, the pace needed and what to do this year, from former Duke and Ohio State coach Brad Sparling.',
                   'img/shake.jpg', '0.7'),
  'schedule-review': ('Free 2027 Junior Golf Tournament Schedule Review | Coach Brad Sparling',
                   'Send Coach Brad Sparling your junior golfer\'s 2027 tournament schedule and get back what he would keep, cut and add, and why. Free for the first 20 families before January 15.',
