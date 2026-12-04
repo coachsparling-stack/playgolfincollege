@@ -150,6 +150,37 @@ footer .social a{color:var(--navy);font-weight:600;text-decoration:none;border:1
 .back{display:inline-block;margin-top:10px;color:var(--gold);font-weight:600;text-decoration:none;font-size:14px}
 @media(max-width:820px){.items,.two,.pay,.booklist,.qa div{grid-template-columns:1fr}.rhythm{grid-template-columns:1fr 1fr}.bk{grid-template-columns:110px 1fr}.tabs button{padding:14px 14px 12px;font-size:13px}}
 """
+LETTER_FORM = """<form class="fl-f" id="alForm" novalidate>
+<input type="text" id="alName" placeholder="First name" autocomplete="given-name" aria-label="First name" required>
+<input type="email" id="alEmail" placeholder="Email" autocomplete="email" aria-label="Email" required>
+<button type="submit" class="btn gold">Get it free</button>
+</form>
+<p class="fl-m" id="alMsg" role="status"></p>
+<iframe name="alSink" title="Newsletter signup" hidden tabindex="-1" style="display:none"></iframe>
+<div hidden aria-hidden="true" id="alKajabi"><script src="https://www.lighthousegolfparent.com/forms/2149766365/embed.js"></script></div>
+<script>
+(function(){
+  var f=document.getElementById('alForm'), msg=document.getElementById('alMsg'); if(!f) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('alName').value.trim(), m=document.getElementById('alEmail').value.trim();
+    if(!n||!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(m)){msg.textContent='Please enter your first name and a valid email.';return;}
+    var k=document.querySelector('#alKajabi form');
+    if(!k){window.open('https://www.lighthousegolfparent.com/#letter','_blank');return;}
+    k.querySelector('[name="form_submission[name]"]').value=n;
+    k.querySelector('[name="form_submission[email]"]').value=m;
+    k.removeAttribute('data-parsley-validate');
+    k.target='alSink'; if(k.requestSubmit) k.requestSubmit(); else k.submit();
+    try{ localStorage.setItem('pgicLetterJoined','1'); }catch(x){}
+    f.style.display='none';
+    msg.textContent='Thanks, '+n+'! You’re in. Your first letter arrives Tuesday.';
+    var gb=document.createElement('a'); gb.href='/guides/10-pillars-of-golf-parenting.pdf'; gb.target='_blank'; gb.rel='noopener'; gb.textContent='Your free gift: The 10 Pillars of Golf Parenting →'; gb.style.cssText='display:block;margin-top:10px;color:var(--gold);font-weight:600;text-decoration:none'; msg.appendChild(document.createTextNode(' ')); msg.appendChild(gb);
+    var ab=document.createElement('a'); ab.href='/about'; ab.textContent='While you wait, meet Coach Spar →'; ab.style.cssText='display:block;margin-top:10px;color:var(--gold);font-weight:600;text-decoration:none'; msg.appendChild(document.createTextNode(' ')); msg.appendChild(ab);
+  });
+})();
+</script>"""
+LETTER_BOX = '<div class="lbox"><b>Get the Lighthouse Letter free every Tuesday.</b><p>One update, one thought and one question for your family, from Coach Spar. Sign up and get the 10 Pillars of Golf Parenting guide free.</p>'+LETTER_FORM+'</div>'
+
 
 NAV = '''<nav><div class="wrap">
   <a href="/" class="brand"><img src="img/mark.png" alt="Play Golf In College"><span>Play Golf In College</span></a>
@@ -170,7 +201,7 @@ NAV = '''<nav><div class="wrap">
       </div></li>
     <li><a class="tab" href="/pay">Pay</a></li>
     <li><a class="tab" href="/testimonials">Testimonials</a></li>
-    <li><a class="tab" href="/articles">Articles</a></li>
+    <li><a class="tab" href="/articles">Free Letter</a></li>
   </ul>
   <ul class="right"><li><a href="/apply" class="btn gold" style="padding:10px 18px;font-size:14px">Apply</a></li></ul>
 </div></nav>'''
@@ -752,6 +783,8 @@ about_body = '''
 <p><b>"Be the lighthouse, not a tugboat."</b> Parents don't need to push their player through junior golf. They need to be the steady light the player steers by. Everything I do with families starts there.</p></div>
 <img src="img/water.jpg" alt="Coach Spar and a player looking down the fairway"></div></div>
 
+<div class="sec">'''+LETTER_BOX+'''</div>
+
 <div class="sec"><div class="answer" style="margin-top:0;padding:30px"><strong>Want to talk about your player?</strong>I work with a small number of families each year, from all over the country. Tell me about your player in a short, confidential application and I'll reply within two working days.<div class="btns" style="margin-top:18px"><a class="btn gold" href="/apply">Apply for coaching</a><a class="btn ghost" href="/#programs" style="color:#fff;border-color:rgba(255,255,255,.6)">See the programs</a></div></div></div>
 '''
 out = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -867,7 +900,7 @@ out = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="v
  '  <p class="quote">"The book that every parent of an aspiring junior golfer needs to read. The ultimate guide for any family raising a junior golfer."</p>\n'
  '  <div class="who">Ed Ibarguen<small>PGA Master Professional \u00b7 Duke University Golf Club \u00b7 Golf Magazine Top 100 Instructor \u00b7 on <i>The Lighthouse Golf Parent</i></small></div>\n'
  '</div><div class="pic"><img src="img/coaches.jpg" alt="Coach Spar with his players" style="object-position:50% 35%"></div></div></header>\n'
- '<section><div class="wrap" style="padding-block:8px 56px">'+inner_groups+'</div></section>\n'+FOOT+'\n</body></html>')
+ '<section><div class="wrap" style="padding-block:8px 56px">'+inner_groups+'<div class="sec">'+LETTER_BOX+'</div></div></section>\n'+FOOT+'\n</body></html>')
 open(os.path.join(ROOT,'testimonials.html'),'w').write(out)
 print('testimonials built')
 
@@ -898,7 +931,9 @@ ART_CSS = """
 .art-cta b{font-family:var(--display);font-size:22px;color:var(--navy);display:block}
 .art-cta p{margin:8px 0 14px;max-width:none}
 .art-cta .btns{margin-top:0}
-.art-signup{margin-top:22px;max-width:560px}
+.art-signup{margin-top:16px;max-width:560px}
+.art-hero p.art-get{color:#fff;margin-top:14px}
+.art-hero p.art-get b{color:var(--gold2)}
 .art-hero .fl-m{color:#dfe3ec}
 .art-cta .fl-f{margin-top:4px}
 .art-list{list-style:none;margin:30px auto 60px;padding:0;max-width:820px}
@@ -920,35 +955,7 @@ def _art_head(title, desc, url, extra=''):
       f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE_URL}/img/share.jpg"><meta name="twitter:card" content="summary_large_image">{extra}\n'
       '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Public+Sans:wght@400;600;700&display=swap">\n'
       f'<style>{CSS}{EXTRA}{ART_CSS}</style>{VAQ}<script defer src="/_vercel/insights/script.js"></script></head><body>\n'+NAV+'\n')
-LETTER_FORM = """<form class="fl-f" id="alForm" novalidate>
-<input type="text" id="alName" placeholder="First name" autocomplete="given-name" aria-label="First name" required>
-<input type="email" id="alEmail" placeholder="Email" autocomplete="email" aria-label="Email" required>
-<button type="submit" class="btn gold">Get it free</button>
-</form>
-<p class="fl-m" id="alMsg" role="status"></p>
-<iframe name="alSink" title="Newsletter signup" hidden tabindex="-1" style="display:none"></iframe>
-<div hidden aria-hidden="true" id="alKajabi"><script src="https://www.lighthousegolfparent.com/forms/2149766365/embed.js"></script></div>
-<script>
-(function(){
-  var f=document.getElementById('alForm'), msg=document.getElementById('alMsg'); if(!f) return;
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var n=document.getElementById('alName').value.trim(), m=document.getElementById('alEmail').value.trim();
-    if(!n||!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(m)){msg.textContent='Please enter your first name and a valid email.';return;}
-    var k=document.querySelector('#alKajabi form');
-    if(!k){window.open('https://www.lighthousegolfparent.com/#letter','_blank');return;}
-    k.querySelector('[name="form_submission[name]"]').value=n;
-    k.querySelector('[name="form_submission[email]"]').value=m;
-    k.removeAttribute('data-parsley-validate');
-    k.target='alSink'; if(k.requestSubmit) k.requestSubmit(); else k.submit();
-    try{ localStorage.setItem('pgicLetterJoined','1'); }catch(x){}
-    f.style.display='none';
-    msg.textContent='Thanks, '+n+'! You’re in. Your first letter arrives Tuesday.';
-    var gb=document.createElement('a'); gb.href='/guides/10-pillars-of-golf-parenting.pdf'; gb.target='_blank'; gb.rel='noopener'; gb.textContent='Your free gift: The 10 Pillars of Golf Parenting →'; gb.style.cssText='display:block;margin-top:10px;color:var(--gold);font-weight:600;text-decoration:none'; msg.appendChild(document.createTextNode(' ')); msg.appendChild(gb);
-    var ab=document.createElement('a'); ab.href='/about'; ab.textContent='While you wait, meet Coach Spar →'; ab.style.cssText='display:block;margin-top:10px;color:var(--gold);font-weight:600;text-decoration:none'; msg.appendChild(document.createTextNode(' ')); msg.appendChild(ab);
-  });
-})();
-</script>"""
+
 ART_CTA = """<div class="art-cta"><b>Get the Lighthouse Letter free every Tuesday.</b><p>One update, one thought and one question for your family, from Coach Spar.</p>"""+LETTER_FORM+"""<p style="margin-top:14px"><a class="back" href="/apply">Or tell me about your player &rarr;</a></p></div>"""
 articles=[]
 for f in sorted(_glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','*.html'))):
@@ -974,7 +981,7 @@ items_html=''.join(f'<li><div class="meta">{_label(a)}</div><a class="t" href="/
 _ai_title='Articles for Junior Golf Parents | The Lighthouse Letter | Coach Brad Sparling'
 _ai_desc='Every Lighthouse Letter from Coach Brad Sparling: practical guidance for junior golf parents on development, tournaments, recruiting and the family side of the game.'
 out=(_art_head(_ai_title,_ai_desc,SITE_URL+'/articles')+
-  '<header class="art-hero"><div class="wrap"><div class="eyebrow">Articles</div><h1 style="margin-top:12px">The Lighthouse Letter</h1><p>Practical guidance for junior golf families, every Tuesday. Read past letters here, or get the next one free in your inbox.</p><div class="art-signup">'+LETTER_FORM+'</div></div></header>\n'
+  '<header class="art-hero"><div class="wrap"><div class="eyebrow">Free Letter</div><h1 style="margin-top:12px">The Lighthouse Letter</h1><p>Practical guidance for junior golf families from Coach Spar.</p><p class="art-get"><b>Get it free in your inbox every Tuesday</b>, plus the 10 Pillars of Golf Parenting guide when you sign up. Past letters are below.</p><div class="art-signup">'+LETTER_FORM+'</div></div></header>\n'
   f'<section><div class="wrap"><ul class="art-list">{items_html}</ul></div></section>\n'+FOOT+'\n</body></html>')
 open(os.path.join(ROOT,'articles.html'),'w').write(out)
 print(f'articles built: {len(articles)}')
