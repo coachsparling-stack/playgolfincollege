@@ -538,7 +538,7 @@ footer .social a{color:var(--navy);font-weight:600;text-decoration:none;border:1
     <div class="card"><h3>The pace</h3><div id="rcPace"></div></div>
     <div class="card"><h3>What to do in <span id="rcGr"></span></h3><ol class="todo" id="rcTodo"></ol></div>
     <div class="card"><h3>The AJGA</h3><div id="rcAjga"></div></div>
-    <div class="card"><h3>The right tournament schedule</h3><div id="rcSched"></div></div>
+    <div class="card"><h3>Tournament schedule</h3><div id="rcSched"></div></div>
     <div class="card hide" id="rcGpaC"><h3>Grades</h3><div id="rcGpa"></div></div>
     <div class="cta"><b id="rcCtaH"></b><p id="rcCtaP"></p>
       <div class="btns" style="margin-top:18px"><a class="btn gold" href="/apply" id="rcCtaB">Tell me about your player</a></div>
@@ -659,13 +659,8 @@ function full(){
   else if(d.diff>-1) a+='<p>In the boys&rsquo; signings data, for players worse than −1, an AJGA ranking went with more Division I offers: those with one signed Division I about 47% of the time, against 17% without one. Being in those fields helps players get seen.</p>';
   else a+='<p>The AJGA still matters, but in the signings data, scoring differential lined up with where a player signed better than AJGA rank did. Lower the differential first.</p>';
   $('rcAjga').innerHTML=a;
-  $('rcSched').innerHTML='<p>Where '+Nm+' plays matters as much as how much. The right schedule helps '+HIM+' develop and gets '+HIM+' seen by the right coaches. The wrong one costs money, confidence and strokes.</p>'+
-    '<ul class="looks">'+
-    '<li><b>Pick courses, not fields.</b> Choose courses that fit '+HIS+' game, where '+HE+' has a real chance to lower '+HIS+' scoring differential. Strength of field is the wrong place to start.</li>'+
-    '<li><b>One stretch in five.</b> About one event in five should be a stretch: a stronger field, in front of the coaches '+HE+' wants to play for.</li>'+
-    '<li><b>Leave room to get better.</b> Time to recover and train between events. Tired kids don&rsquo;t play well, however good the field.</li>'+
-    '<li><b>Make sure '+HE+' can get in.</b> AJGA stars, rankings and qualifiers decide who plays where. Plan for the events '+HE+'&rsquo;s short for.</li>'+
-    '</ul><p><a href="/schedule-review" style="color:var(--gold);font-weight:600;text-decoration:none">Want my eyes on '+Nm+'&rsquo;s 2027 schedule? Free for the first 20 families before January 15 &rarr;</a></p>';
+  $('rcSched').innerHTML='<p>Is '+Nm+'&rsquo;s tournament schedule right for '+HIS+' development? And is it getting '+HIM+' noticed by the right coaches?</p><p>The right schedule does both. The wrong one costs money, confidence and strokes.</p>'+
+    '<p><a href="/schedule-review" style="color:var(--gold);font-weight:600;text-decoration:none">Want my eyes on '+Nm+'&rsquo;s 2027 schedule? Free for the first 20 families before January 15 &rarr;</a></p>';
   if(!isNaN(d.gpa)){ $('rcGpaC').classList.remove('hide');
     $('rcGpa').innerHTML='<p>GPA: <b>'+d.gpa.toFixed(2)+'</b>. College coaches recruit students, not just scores. Build the school list on both: '+nm+'&rsquo;s level, academics, goals and the kind of school '+HE+'&rsquo;ll thrive at.</p>'; }
 }
