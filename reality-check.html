@@ -467,6 +467,7 @@ footer .social a{color:var(--navy);font-weight:600;text-decoration:none;border:1
 .tool .looks{list-style:none;padding:0;margin:14px 0 0}
 .tool .looks li{padding:10px 0;border-top:1px solid var(--rule)}
 .tool .looks li b{color:var(--navy)}
+.tool .card.door{border-left:4px solid var(--gold)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tool table.lv tr.me td,:root:not([data-theme="light"]) .tool .looks li b{color:#fff}}
 :root[data-theme="dark"] .tool table.lv tr.me td,:root[data-theme="dark"] .tool .looks li b{color:#fff}
 @media(max-width:600px){.tool .card,.tool .hl,.tool .cta{padding:22px 18px}.tool table.lv{font-size:14.5px}.tool table.lv td,.tool table.lv th{padding:9px 5px}}
@@ -528,13 +529,27 @@ footer .social a{color:var(--navy);font-weight:600;text-decoration:none;border:1
       <table class="lv"><tr><th>Level</th><th style="text-align:right">Typical at signing</th><th style="text-align:right">Strokes to go</th></tr><tbody id="rcRows"></tbody></table>
       <p class="note" id="rcGirls"></p>
     </div>
+    <div class="card door"><h3>That number gets you in the door. It doesn&rsquo;t get you the offer.</h3>
+      <p>A scoring differential tells a college coach whether to look. What earns the offer is everything they see once they start looking:</p>
+      <ul class="looks">
+        <li><b>Fundamentals.</b> Is the game sound enough to hold up under pressure?</li>
+        <li><b>Progression and development.</b> Is <span class="pn">your player</span> getting better every year, with room to keep going?</li>
+        <li><b>Speed.</b> Is there enough length to play the longer courses college golf is played on?</li>
+        <li><b>Coachability.</b> Do they listen, try it, and keep learning?</li>
+        <li><b>Discipline.</b> Do they show up on time, do the work nobody sees, and take care of their academics?</li>
+        <li><b>Composure.</b> Are they emotionally calm in a tournament, and do they make good decisions on the course?</li>
+        <li><b>Team fit.</b> Will they help the culture, stay out of the drama, and fit in with the players already on the team?</li>
+        <li><b>Parents.</b> What are the parents like? Coaches notice.</li>
+      </ul>
+      <p>These are the questions every college coach is asking about <span class="pn">your player</span>, whether you hear them or not.</p>
+    </div>
     <div class="card"><h3>The pace</h3><div id="rcPace"></div></div>
     <div class="card"><h3>What to do in <span id="rcGr"></span></h3><ol class="todo" id="rcTodo"></ol></div>
     <div class="card"><h3>The AJGA</h3><div id="rcAjga"></div></div>
     <div class="card hide" id="rcSpeedC"><h3>Swing speed</h3><div id="rcSpeed"></div></div>
     <div class="card hide" id="rcGpaC"><h3>Grades</h3><div id="rcGpa"></div></div>
-    <div class="cta"><b>Want me to build the plan to close the gap?</b>
-      <p>I&rsquo;ve placed 167 players in college golf, and I recruited for Duke and Ohio State. Tell me about <span class="pn">your player</span> and I&rsquo;ll reply personally within two working days.</p>
+    <div class="cta"><b>Want help with the part that earns the offer?</b>
+      <p>Tell me more about <span class="pn">your player</span>, and I&rsquo;ll show you how I can help. I read every one myself and reply within two working days.</p>
       <div class="btns" style="margin-top:18px"><a class="btn gold" href="/apply">Tell me about your player</a></div>
       <a class="more" href="/schedule-review">Planning 2027 tournaments? Get a free schedule review from me &rarr;</a>
     </div>
@@ -555,8 +570,8 @@ var LVG=[['Power conference Division I (SEC, ACC, Big Ten, Big 12)','Power confe
 var LV=LVB, NSIG='1,919', WHO='boys';
 var YEARS={'7th or younger':5,'8th':4,'9th':3,'10th':2,'11th':1,'12th':0};
 var TODO={
- young:['Start a plan now. Middle school is the best time to start one, and earlier is better.','Pick events where NAME can lower their scoring differential, not the ones with the strongest fields.','Earn AJGA Performance Stars early on state and regional tours. The cutoffs keep rising.'],
- '9th':['Start the recruiting timeline now, so there&rsquo;s no panic junior year.','Pick events where NAME can lower their scoring differential, and start earning AJGA Performance Stars on state and regional tours.','Start a wide school list: Division I, II, III and NAIA, built on fit, not on logos.'],
+ young:['Start a plan now. Middle school is the best time to start one, and earlier is better.','Pick events where NAME can lower HIS scoring differential, not the ones with the strongest fields.','Earn AJGA Performance Stars early on state and regional tours. The cutoffs keep rising.'],
+ '9th':['Start the recruiting timeline now, so there&rsquo;s no panic junior year.','Pick events where NAME can lower HIS scoring differential, and start earning AJGA Performance Stars on state and regional tours.','Start a wide school list: Division I, II, III and NAIA, built on fit, not on logos.'],
  '10th':['June 15 after sophomore year is the first day Division I coaches can call, text, email or make a verbal offer. Have NAME&rsquo;s emails, golf r&eacute;sum&eacute; and swing video ready before then.','Plan summer events where NAME can score and be seen. Many coaches wait until they&rsquo;ve seen summer results.','Keep the school list wide: Division I, II, III and NAIA, built on fit, not on logos.'],
  '11th':['Visits open August 1 before junior year. Build visits around tournaments when you can, and let NAME send the emails. Coaches notice who is driving the bus.','When a coach is interested, get three answers: Is there a real roster spot? What money is being offered? What is the path to playing?','Keep the list wide. Roster spots are harder to get, so build it on fit across Division I, II, III and NAIA.'],
  '12th':['Not signing in the fall is normal. Many players find their school in the spring or summer of senior year.','Before NAME signs, read the athletics aid agreement together: how much aid, for how long, and what conditions apply.','When a coach is interested, get three answers: Is there a real roster spot? What money is being offered? What is the path to playing?']
@@ -602,6 +617,7 @@ $('rcMail').addEventListener('submit',function(e){
   $('rcFull').classList.remove('hide'); $('rcFull').scrollIntoView({behavior:'smooth',block:'start'});
 });
 function full(){
+  var HIS=D.gender==='Girl'?'her':'his', HE=D.gender==='Girl'?'she':'he';
   var d=D, nm=d.name==='Your player'?'your player':esc(d.name), Nm=esc(d.name);
   var rows=''; LV.forEach(function(l){ var gap=d.diff-l[2]; rows+='<tr'+(d.target===l[1]?' class="me"':'')+'><td>'+l[0]+'</td><td class="n">'+fmt(l[2])+'</td><td class="n">'+(gap>0.05?(Math.round(gap*10)/10).toFixed(1):'At or better')+'</td></tr>'; });
   $('rcRows').innerHTML=rows;
@@ -616,7 +632,9 @@ function full(){
   if(!isNaN(d.last)){
     var imp=d.last-d.diff;
     if(imp>0.05){ p+='<p>Over the last year, '+nm+' improved <b>'+st(imp)+'</b> (from '+fmt(d.last)+' to '+fmt(d.diff)+').';
-      if(yrs>0){ var proj=d.diff-imp*yrs, reach=-1; for(var i=LV.length-1;i>=0;i--){ if(proj<=LV[i][2]) reach=i; }
+      if(yrs>0 && d.diff-imp*yrs<=LV[0][2]){ var yNeed=(d.diff-LV[0][2])/imp;
+        p+=' At that pace, '+nm+' would reach the typical '+LN(0)+' level '+(yNeed<=0.05?'now':'within about '+(Math.round(yNeed*2)/2).toString().replace('.5','\u00bd')+(yNeed>1.25?' years':' year'))+'. Most players don&rsquo;t keep the same pace every year, so treat this as a rough guide, not a promise.'; }
+      else if(yrs>0){ var proj=d.diff-imp*yrs, reach=-1; for(var i=LV.length-1;i>=0;i--){ if(proj<=LV[i][2]) reach=i; }
         var lvl;
         if(reach===0) lvl='at or better than the typical '+LN(0)+' level';
         else if(reach>0) lvl='at or better than the typical '+LN(reach)+' level, and '+st(proj-LV[reach-1][2])+' from the typical '+LN(reach-1)+' level';
@@ -628,7 +646,7 @@ function full(){
   $('rcPace').innerHTML=p;
   var g=d.grade, key=(g==='7th or younger'||g==='8th')?'young':g;
   $('rcGr').textContent = g==='7th or younger' ? 'middle school' : g+' grade';
-  $('rcTodo').innerHTML=TODO[key].map(function(t){return '<li>'+t.replace(/NAME/g,nm)+'</li>';}).join('');
+  $('rcTodo').innerHTML=TODO[key].map(function(t){return '<li>'+t.replace(/NAME/g,nm).replace(/HIS/g,HIS)+'</li>';}).join('');
   var a='';
   if(d.stars===0) a+='<p>'+Nm+' doesn&rsquo;t have AJGA Performance Stars yet. Most AJGA Opens fill through Performance Stars, and the cutoffs keep rising. Earn stars early on state and regional tours.</p>';
   else if(!isNaN(d.stars)) a+='<p>'+Nm+' has <b>'+d.stars+'</b> AJGA Performance '+(d.stars===1?'Star':'Stars')+'. Most AJGA Opens fill through Performance Stars, and the cutoffs keep rising. Compare your stars to last year&rsquo;s cutoffs, leave a cushion, and plan to qualify when you&rsquo;re short.</p>';
@@ -645,7 +663,7 @@ function full(){
     else cmp=Nm+' is <b>'+(-dd)+' mph</b> below a typical Division I '+(girl?'women&rsquo;s':'men&rsquo;s')+' player.';
     $('rcSpeed').innerHTML='<p>'+Nm+'&rsquo;s driver club speed: <b>'+sp+' mph</b>. '+cmp+'</p><p class="note">My benchmarks: a typical (median) Division I player swings about '+med+' mph. Top Division I players are close to the tour averages, which Trackman puts at '+top+' mph on the '+(girl?'LPGA':'PGA')+' Tour.</p><p>Speed is trainable. It&rsquo;s part of athlete development in my programs, along with sleep, nutrition and strength training, because the best junior golfers are athletes.</p>'; }
   if(!isNaN(d.gpa)){ $('rcGpaC').classList.remove('hide');
-    $('rcGpa').innerHTML='<p>GPA: <b>'+d.gpa.toFixed(2)+'</b>. College coaches recruit students, not just scores. Build the school list on both: '+nm+'&rsquo;s level, academics, goals and the kind of school they&rsquo;ll thrive at.</p>'; }
+    $('rcGpa').innerHTML='<p>GPA: <b>'+d.gpa.toFixed(2)+'</b>. College coaches recruit students, not just scores. Build the school list on both: '+nm+'&rsquo;s level, academics, goals and the kind of school '+HE+'&rsquo;ll thrive at.</p>'; }
 }
 })();
 </script>
