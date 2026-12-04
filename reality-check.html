@@ -470,6 +470,34 @@ footer .social a{color:var(--navy);font-weight:600;text-decoration:none;border:1
 .tool .card.door{border-left:4px solid var(--gold)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tool table.lv tr.me td,:root:not([data-theme="light"]) .tool .looks li b{color:#fff}}
 :root[data-theme="dark"] .tool table.lv tr.me td,:root[data-theme="dark"] .tool .looks li b{color:#fff}
+.tool .hero{background:var(--navy);color:var(--navy-ink);border-radius:12px;padding:30px 28px 26px;margin-top:28px;text-align:center}
+.tool .hero .ey{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.tool .hero .bignum{font-family:var(--display);font-size:96px;line-height:1;color:var(--gold2);font-weight:600;margin-top:14px}
+.tool .hero .biglab{font-size:19px;line-height:1.35;color:#fff;margin:10px auto 0;max-width:22ch;font-weight:600}
+.tool .hero .vs{display:flex;justify-content:center;gap:28px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16)}
+.tool .hero .vs span{display:flex;flex-direction:column;font-size:13px;color:#c9cedb;letter-spacing:.04em}
+.tool .hero .vs b{font-family:var(--display);font-size:28px;color:#fff;font-weight:600;line-height:1.1}
+.tool .hero .src{font-size:13px;color:#aab1c4;margin:14px 0 0;max-width:none}
+.tool .ladder{margin-top:14px}
+.tool .ladder .rung{display:grid;grid-template-columns:1fr auto 96px;gap:10px;align-items:center;padding:12px 4px;border-top:1px solid var(--rule)}
+.tool .ladder .rung:first-child{border-top:0}
+.tool .ladder .lv{font-weight:600;color:var(--navy)}
+.tool .ladder .lv small{display:block;font-weight:400;font-size:12.5px;color:var(--quiet)}
+.tool .ladder .ty{font-variant-numeric:tabular-nums;color:var(--ink)}
+.tool .ladder .gp{white-space:nowrap;text-align:right;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.tool .ladder .rung.past .lv,.tool .ladder .rung.past .ty{color:var(--quiet);font-weight:400}
+.tool .ladder .rung.past .gp{color:var(--quiet)}
+.tool .ladder .rung.tgt{background:var(--card);border-radius:8px;border-top-color:transparent}
+.tool .ladder .you{display:flex;justify-content:space-between;align-items:center;margin:6px 0;padding:10px 14px;border-radius:999px;background:var(--gold);color:#fff;font-weight:700}
+.tool .ladder .you b{font-variant-numeric:tabular-nums}
+.tool .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tool .tiles div{background:var(--card);border-radius:10px;padding:16px}
+.tool .tiles b{display:block;font-family:var(--display);font-size:38px;line-height:1;color:var(--navy);font-weight:600}
+.tool .tiles span{display:block;font-size:14px;color:var(--quiet);margin-top:6px;line-height:1.35}
+.tool ol.todo a{color:var(--gold);font-weight:600;text-decoration:none;white-space:nowrap}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tool .ladder .lv,:root:not([data-theme="light"]) .tool .tiles b{color:#fff}}
+:root[data-theme="dark"] .tool .ladder .lv,:root[data-theme="dark"] .tool .tiles b{color:#fff}
+@media(max-width:600px){.tool .hero .bignum{font-size:84px}.tool .ladder .rung{grid-template-columns:1fr auto 86px}}
 @media(max-width:600px){.tool .card,.tool .hl,.tool .cta{padding:22px 18px}.tool table.lv{font-size:14.5px}.tool table.lv td,.tool table.lv th{padding:9px 5px}}
 </style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script></head><body>
 <nav><div class="wrap">
@@ -511,10 +539,10 @@ footer .social a{color:var(--navy);font-weight:600;text-decoration:none;border:1
 </form>
 </div>
 <div id="rcOut" class="hide">
-  <div class="hl"><div class="ey">Your Reality Check</div><b class="big" id="rcHead"></b><p id="rcSub"></p></div>
+  <div class="hero" id="rcHero"></div>
   <div class="card gate" id="rcGate">
-    <h3>Get the full report, free</h3>
-    <p class="lead2">Where <span class="pn">your player</span> stands at every level, the pace needed to get there, what to do this year, and what the AJGA, swing speed and grades mean for your search.</p>
+    <h3>See the full picture, free</h3>
+    <p class="lead2">Where <span class="pn">your player</span> sits on the ladder, the pace needed, what college coaches look for beyond the number, and the next three moves.</p>
     <form class="fl-f" id="rcMail" novalidate style="margin-top:14px">
       <input type="text" id="rcN" placeholder="Your first name" autocomplete="given-name" aria-label="Your first name" required>
       <input type="email" id="rcE" placeholder="Your email" autocomplete="email" aria-label="Your email" required>
@@ -524,22 +552,14 @@ footer .social a{color:var(--navy);font-weight:600;text-decoration:none;border:1
     <p class="err" id="rcMErr"></p>
   </div>
   <div id="rcFull" class="hide">
-    <div class="card"><h3>Where <span class="pn">your player</span> stands at every level</h3>
-      <p>Typical (median) scoring differential at signing, from <span id="rcCap"></span> college signings on the Junior Golf Scoreboard list, classes of 2023 to 2027.</p>
-      <table class="lv"><tr><th>Level</th><th style="text-align:right">Typical at signing</th><th style="text-align:right">Strokes to go</th></tr><tbody id="rcRows"></tbody></table>
-      <p class="note"><b>These numbers are as of signing date.</b> Numbers are normally higher when players are offered and commit.</p>
-      <p class="note" id="rcGirls"></p>
-    </div>
+    <div class="card"><h3>The ladder</h3><div class="ladder" id="rcLadder"></div><p class="note" id="rcLNote"></p></div>
     <div class="card door"><h3>That number gets you in the door. It doesn&rsquo;t get you the offer.</h3>
       <p>A scoring differential tells a college coach whether to look. What earns the offer is everything they see once they start looking:</p>
       <ul class="looks" id="rcDoor"></ul>
       <p>These are the questions every college coach is asking about <span class="pn">your player</span>, whether you hear them or not.</p>
     </div>
-    <div class="card"><h3>The pace</h3><div id="rcPace"></div></div>
-    <div class="card"><h3>What to do in <span id="rcGr"></span></h3><ol class="todo" id="rcTodo"></ol></div>
-    <div class="card"><h3>The AJGA</h3><div id="rcAjga"></div></div>
-    <div class="card"><h3>Tournament schedule</h3><div id="rcSched"></div></div>
-    <div class="card hide" id="rcGpaC"><h3>Grades</h3><div id="rcGpa"></div></div>
+    <div class="card"><h3>The pace</h3><div class="tiles" id="rcTiles"></div><p id="rcVerdict"></p></div>
+    <div class="card"><h3 id="rcMovesH"></h3><ol class="todo" id="rcMoves"></ol></div>
     <div class="cta"><b id="rcCtaH"></b><p id="rcCtaP"></p>
       <div class="btns" style="margin-top:18px"><a class="btn gold" href="/apply" id="rcCtaB">Tell me about your player</a></div>
     </div>
@@ -555,24 +575,31 @@ function kjJoin(n,m){ try{ var k=document.querySelector('#kjBox form'); if(!k) r
 function okEmail(m){ return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m); }
 
 (function(){
-var LVB=[['Power conference Division I (SEC, ACC, Big Ten, Big 12)','Power conference Division I',-4.2],['Other Division I','Other Division I',-2.0],['Division II','Division II',0.2],['Division III','Division III',0.8]];
-var LVG=[['Power conference Division I (SEC, ACC, Big Ten, Big 12)','Power conference Division I',-3.6],['Other Division I','Other Division I',0.0],['Division III','Division III',3.0],['Division II','Division II',3.4]];
+var LVB=[['Power conference Division I','SEC &middot; ACC &middot; Big Ten &middot; Big 12',-4.2,'Power conference Division I'],['Other Division I','',-2.0,'Other Division I'],['Division II','',0.2,'Division II'],['Division III','',0.8,'Division III']];
+var LVG=[['Power conference Division I','SEC &middot; ACC &middot; Big Ten &middot; Big 12',-3.6,'Power conference Division I'],['Other Division I','',0.0,'Other Division I'],['Division III','',3.0,'Division III'],['Division II','',3.4,'Division II']];
 var LV=LVB, NSIG='1,919', WHO='boys';
 var YEARS={'7th or younger':5,'8th':4,'9th':3,'10th':2,'11th':1,'12th':0};
 var TODO={
- young:['Start a plan now. Middle school is the best time to start one, and earlier is better.','Pick events where NAME can lower HIS scoring differential, not the ones with the strongest fields.','Earn AJGA Performance Stars early on state and regional tours. The cutoffs keep rising.'],
- '9th':['Start the recruiting timeline now, so there&rsquo;s no panic junior year.','Pick events where NAME can lower HIS scoring differential, and start earning AJGA Performance Stars on state and regional tours.','Start a wide school list: Division I, II, III and NAIA, built on fit, not on logos.'],
- '10th':['June 15 after sophomore year is the first day Division I coaches can call, text, email or make a verbal offer. Have NAME&rsquo;s emails, golf r&eacute;sum&eacute; and swing video ready before then.','Plan summer events where NAME can score and be seen. Many coaches wait until they&rsquo;ve seen summer results.','Keep the school list wide: Division I, II, III and NAIA, built on fit, not on logos.'],
- '11th':['Visits open August 1 before junior year. Build visits around tournaments when you can, and let NAME send the emails. Coaches notice who is driving the bus.','When a coach is interested, get three answers: Is there a real roster spot? What money is being offered? What is the path to playing?','Keep the list wide. Roster spots are harder to get, so build it on fit across Division I, II, III and NAIA.'],
+ young:['Start a plan now. Middle school is the best time to start one, and earlier is better.'],
+ '9th':['Start the recruiting timeline now, so there&rsquo;s no panic junior year, and start a wide school list: Division I, II, III and NAIA, built on fit, not on logos.'],
+ '10th':['June 15 after sophomore year is the first day Division I coaches can call, text, email or make a verbal offer. Have NAME&rsquo;s emails, golf r&eacute;sum&eacute; and swing video ready before then.'],
+ '11th':['Visits open August 1 before junior year. Build visits around tournaments when you can, and let NAME send the emails. Coaches notice who is driving the bus.'],
  '12th':['Not signing in the fall is normal. Many players find their school in the spring or summer of senior year.','Before NAME signs, read the athletics aid agreement together: how much aid, for how long, and what conditions apply.','When a coach is interested, get three answers: Is there a real roster spot? What money is being offered? What is the path to playing?']
 };
 function $(i){return document.getElementById(i);}
-function LN(i){ return i===0 ? 'power-conference Division I' : LV[i][1]; }
+function LN(i){ return i===0 ? 'power-conference Division I' : LV[i][0]; }
 function num(v){ if(v==null) return NaN; v=String(v).trim().replace(/−/g,'-').replace(',', '.'); if(v==='') return NaN; return parseFloat(v); }
 function fmt(d){ var a=Math.abs(d).toFixed(1); return d<0 ? '−'+a : (d>0 ? '+'+a : '0.0'); }
-function st(n){ n=Math.round(n*10)/10; return n.toFixed(1)+(n===1?' stroke':' strokes'); }
+function r1(n){ return (Math.round(n*10)/10).toFixed(1); }
+function half(n){ var h=Math.round(n*2)/2; return (h<1?'½':String(Math.floor(h))+(h%1?'½':'')); }
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 var D=null;
+function targetIndex(diff,target){
+  var ti=-1; LV.forEach(function(l,i){ if(target===l[3]) ti=i; });
+  if(ti>=0) return ti;
+  var best=0; for(var i=LV.length-1;i>=0;i--){ if(LV[i][2]<diff){ best=i; break; } }   // not sure: the next rung up
+  return best;
+}
 $('rc').addEventListener('submit',function(e){
   e.preventDefault(); var err=$('rcErr'); err.style.display='none';
   var name=$('rc_name').value.trim(), diff=num($('rc_diff').value), last=num($('rc_last').value), speed=num($('rc_speed').value), stars=num($('rc_stars').value), gpa=num($('rc_gpa').value);
@@ -586,17 +613,15 @@ $('rc').addEventListener('submit',function(e){
   if(isNaN(gpa)||gpa<0||gpa>5) bad.push('GPA');
   if(bad.length){ err.innerHTML='To give you an honest answer I need every box. Please fill in: '+bad.join(', ')+'.'; err.style.display='block'; return; }
   if(gender==='Girl'){ LV=LVG; NSIG='1,208'; WHO='girls'; } else { LV=LVB; NSIG='1,919'; WHO='boys'; }
-  D={name:name,diff:diff,last:last,speed:speed,stars:stars,gpa:gpa,grade:grade,target:target,gender:gender};
-  document.querySelectorAll('.pn').forEach(function(x){x.textContent=name==='Your player'?'your player':name;});
-  var head, sub;
-  var ti=-1; LV.forEach(function(l,i){ if(target===l[1]) ti=i; });
-  if(ti>=0){ var gap=diff-LV[ti][2];
-    if(gap>0.05){ head=esc(name)+' is '+st(gap)+' from the typical '+LN(ti)+' signing differential.'; }
-    else { head=esc(name)+' is already at the typical '+LN(ti)+' signing level.'; }
-  } else { var best=0, bd=99; LV.forEach(function(l,i){ var d=Math.abs(diff-l[2]); if(d<bd){bd=d;best=i;} });
-    head='Today, '+(name==='Your player'?'your player':esc(name))+'&rsquo;s scoring differential is closest to the typical '+LN(best)+' signing level.'; }
-  sub='Scoring differential '+fmt(diff)+', against '+NSIG+' real college signings of '+WHO+'. The full report shows every level, the pace '+(name==='Your player'?'your player':esc(name))+' needs, and what to do this year.';
-  $('rcHead').innerHTML=head; $('rcSub').innerHTML=sub;
+  var ti=targetIndex(diff,target), gap=diff-LV[ti][2];
+  D={name:name,diff:diff,last:last,speed:speed,stars:stars,gpa:gpa,grade:grade,target:target,gender:gender,ti:ti,gap:gap};
+  document.querySelectorAll('.pn').forEach(function(x){x.textContent=name;});
+  var N=esc(name), big, lab;
+  if(gap>0.05){ big=r1(gap); lab='strokes from the typical '+LN(ti)+' signing differential'; }
+  else { big='✓'; lab='already at the typical '+LN(ti)+' signing level'; }
+  $('rcHero').innerHTML='<div class="ey">'+N+'&rsquo;s Reality Check</div><div class="bignum">'+big+'</div><div class="biglab">'+lab+'</div>'+
+    '<div class="vs"><span><b>'+fmt(diff)+'</b>'+N+' today</span><span><b>'+fmt(LV[ti][2])+'</b>typical signee</span></div>'+
+    '<p class="src">From '+NSIG+' real college signings of '+WHO+'.</p>';
   $('rcOut').classList.remove('hide'); $('rcOut').scrollIntoView({behavior:'smooth',block:'start'});
   try{ window.va && window.va('event',{name:'reality_check_run'}); }catch(x){}
 });
@@ -607,62 +632,59 @@ $('rcMail').addEventListener('submit',function(e){
   $('rcFull').classList.remove('hide'); $('rcFull').scrollIntoView({behavior:'smooth',block:'start'});
 });
 function full(){
-  var HIS=D.gender==='Girl'?'her':'his', HE=D.gender==='Girl'?'she':'he', HIM=D.gender==='Girl'?'her':'him';
-  var d=D, nm=d.name==='Your player'?'your player':esc(d.name), Nm=esc(d.name);
-  var rows=''; LV.forEach(function(l){ var gap=d.diff-l[2]; rows+='<tr'+(d.target===l[1]?' class="me"':'')+'><td>'+l[0]+'</td><td class="n">'+fmt(l[2])+'</td><td class="n">'+(gap>0.05?(Math.round(gap*10)/10).toFixed(1):'At or better')+'</td></tr>'; });
-  $('rcRows').innerHTML=rows;
-  $('rcCtaH').innerHTML='I could be the head coach of '+Nm+'&rsquo;s golf journey.';
-  $('rcCtaP').innerHTML=(HIS.charAt(0).toUpperCase()+HIS.slice(1))+' swing coach handles the swing. I handle the other 80%: everything college coaches look for beyond the number. Together we&rsquo;d build a plan so '+HE+' gets better, has fun, and realizes '+HIS+' dream.</p><p>Tell me about '+Nm+' and I&rsquo;ll get back to you within two working days to see if we might be a good fit.';
-  $('rcCtaB').innerHTML='Tell me about '+Nm;
+  var d=D, Nm=esc(d.name), girl=d.gender==='Girl';
+  var HIS=girl?'her':'his', HE=girl?'she':'he', HIM=girl?'her':'him';
+  // ladder: best level on top, the player's marker where they sit
+  var html='', placed=false;
+  LV.forEach(function(l,i){
+    if(!placed && d.diff<=l[2]){ html+='<div class="you"><span>'+Nm+'</span><b>'+fmt(d.diff)+'</b></div>'; placed=true; }
+    var g=d.diff-l[2], cls='rung'+(i===d.ti?' tgt':'')+(g<=0.05?' past':'');
+    html+='<div class="'+cls+'"><span class="lv">'+l[0]+(l[1]?'<small>'+l[1]+'</small>':'')+'</span><span class="ty">'+fmt(l[2])+'</span><span class="gp">'+(g>0.05?r1(g)+' to go':'✓')+'</span></div>';
+  });
+  if(!placed) html+='<div class="you"><span>'+Nm+'</span><b>'+fmt(d.diff)+'</b></div>';
+  $('rcLadder').innerHTML=html;
+  $('rcLNote').innerHTML='Typical (median) differential as of signing date, from '+NSIG+' '+WHO+'&rsquo; signings on the Junior Golf Scoreboard list, classes of 2023 to 2027. Numbers are normally higher when players are offered and commit.';
+  // coach's questions
   $('rcDoor').innerHTML=[
     ['Fundamentals','Is '+Nm+'&rsquo;s game sound enough to hold up under pressure?'],
     ['Progression and development','Is '+HE+' getting better every year, with room to keep going?'],
-    ['Speed','Does '+HE+' have the length to play the longer courses college golf is played on? '+Nm+' swings '+Math.round(d.speed)+' mph with driver; a typical Division I '+(d.gender==='Girl'?'women&rsquo;s':'men&rsquo;s')+' player swings about '+(d.gender==='Girl'?93:112)+'.'],
+    ['Speed','Does '+HE+' have the length to play the longer courses college golf is played on? '+Nm+' swings '+Math.round(d.speed)+' mph with driver; a typical Division I '+(girl?'women&rsquo;s':'men&rsquo;s')+' player swings about '+(girl?93:112)+'.'],
     ['Coachability','Does '+HE+' listen, try it, and keep learning?'],
-    ['Discipline','Does '+HE+' show up on time, do the work nobody sees, and take care of '+HIS+' academics?'],
+    ['Discipline','Does '+HE+' show up on time, do the work nobody sees, and take care of '+HIS+' academics? '+Nm+' has a '+d.gpa.toFixed(2)+' GPA.'],
     ['Composure','Is '+HE+' emotionally calm during a tournament, and does '+HE+' make good decisions on the course?'],
     ['Team fit','Will '+HE+' help the culture, stay out of the drama, and fit in with the players already on the team?'],
     ['Parents','Coaches are constantly evaluating parents, too. Are you helping or hurting '+Nm+' in the recruiting process? If you&rsquo;re hurting, it&rsquo;s not too late to change.']
   ].map(function(x){return '<li><b>'+x[0]+'.</b> '+x[1]+'</li>';}).join('');
-  $('rcCap').textContent = NSIG+' '+WHO+'\u2019';
-  $('rcGirls').textContent = d.gender==='Girl' ? 'Girls\u2019 numbers are different from boys\u2019: the gap between power-conference and other Division I schools is bigger, and Division III signings came in slightly better than Division II.' : 'Each level is about a stroke and a half to two strokes apart. In the class that just signed, not one boy worse than \u22121 signed with a power-conference school.';
-  var yrs=YEARS[d.grade], p='';
-  var ti=-1; LV.forEach(function(l,i){ if(d.target===l[1]) ti=i; });
-  if(yrs===0){ p+='<p>'+Nm+' is a senior, so this is about the next few months, not years. Many players find their school in the spring or summer of senior year.</p>'; }
-  else { p+='<p>'+Nm+' has about <b>'+yrs+(yrs===1?' year':' years')+'</b> of development left before the fall of senior year'+(d.grade==='7th or younger'?' (more if '+HE+'&rsquo;s younger)':'')+'.</p>';
-    if(ti>=0){ var gap=d.diff-LV[ti][2]; if(gap>0.05){ p+='<p>To reach the typical '+LN(ti)+' level by then, '+nm+' needs to improve about <b>'+st(gap/yrs)+' a year</b>.</p>'; } }
-  }
-  if(!isNaN(d.last)){
-    var imp=d.last-d.diff;
-    if(imp>0.05){ p+='<p>Over the last year, '+nm+' improved <b>'+st(imp)+'</b> (from '+fmt(d.last)+' to '+fmt(d.diff)+').';
-      if(yrs>0 && d.diff-imp*yrs<=LV[0][2]){ var yNeed=(d.diff-LV[0][2])/imp;
-        p+=' At that pace, '+nm+' would reach the typical '+LN(0)+' level '+(yNeed<=0.05?'now':'within about '+(Math.round(yNeed*2)/2).toString().replace('.5','\u00bd')+(yNeed>1.25?' years':' year'))+'. Most players don&rsquo;t keep the same pace every year, so treat this as a rough guide, not a promise.'; }
-      else if(yrs>0){ var proj=d.diff-imp*yrs, reach=-1; for(var i=LV.length-1;i>=0;i--){ if(proj<=LV[i][2]) reach=i; }
-        var lvl;
-        if(reach===0) lvl='at or better than the typical '+LN(0)+' level';
-        else if(reach>0) lvl='at or better than the typical '+LN(reach)+' level, and '+st(proj-LV[reach-1][2])+' from the typical '+LN(reach-1)+' level';
-        else lvl=st(proj-LV[LV.length-1][2])+' from the typical '+LN(LV.length-1)+' level';
-        p+=' At that pace, '+nm+' would be about <b>'+fmt(proj)+'</b> by senior fall: '+lvl+'. Most players don&rsquo;t keep the same pace every year, so treat this as a rough guide, not a promise.'; }
-      p+='</p>'; }
-    else { p+='<p>'+Nm+'&rsquo;s scoring differential didn&rsquo;t improve over the last year ('+fmt(d.last)+' then, '+fmt(d.diff)+' now). That&rsquo;s the first thing a plan has to change: practice that&rsquo;s measured, and a schedule where '+nm+' can score.</p>'; }
-  } else { p+='<p class="note">Add last year&rsquo;s differential next time to see '+nm+'&rsquo;s pace.</p>'; }
-  $('rcPace').innerHTML=p;
-  var g=d.grade, key=(g==='7th or younger'||g==='8th')?'young':g;
-  $('rcGr').textContent = g==='7th or younger' ? 'middle school' : g+' grade';
-  $('rcTodo').innerHTML=TODO[key].map(function(t){return '<li>'+t.replace(/NAME/g,nm).replace(/HIS/g,HIS)+'</li>';}).join('');
-  var a='';
-  if(d.stars===0) a+='<p>'+Nm+' doesn&rsquo;t have AJGA Performance Stars yet. Most AJGA Opens fill through Performance Stars, and the cutoffs keep rising. Earn stars early on state and regional tours.</p>';
-  else if(!isNaN(d.stars)) a+='<p>'+Nm+' has <b>'+d.stars+'</b> AJGA Performance '+(d.stars===1?'Star':'Stars')+'. Most AJGA Opens fill through Performance Stars, and the cutoffs keep rising. Compare your stars to last year&rsquo;s cutoffs, leave a cushion, and plan to qualify when you&rsquo;re short.</p>';
-  else a+='<p>Most AJGA Opens fill through Performance Stars, and the cutoffs keep rising. Earn stars early on state and regional tours.</p>';
-  if(d.gender==='Girl') a+='';
-  else if(d.diff<=-2.5) a+='<p>In the boys&rsquo; signings data, for players between about −2.5 and −4, a strong AJGA ranking went with more offers from the top programs. That&rsquo;s exposure: playing where the top coaches watch.</p>';
-  else if(d.diff>-1) a+='<p>In the boys&rsquo; signings data, for players worse than −1, an AJGA ranking went with more Division I offers: those with one signed Division I about 47% of the time, against 17% without one. Being in those fields helps players get seen.</p>';
-  else a+='<p>The AJGA still matters, but in the signings data, scoring differential lined up with where a player signed better than AJGA rank did. Lower the differential first.</p>';
-  $('rcAjga').innerHTML=a;
-  $('rcSched').innerHTML='<p>Is '+Nm+'&rsquo;s tournament schedule right for '+HIS+' development? And is it getting '+HIM+' noticed by the right coaches?</p><p>The right schedule does both. The wrong one costs money, confidence and strokes.</p>'+
-    '<p><a href="/schedule-review" style="color:var(--gold);font-weight:600;text-decoration:none">Want my eyes on '+Nm+'&rsquo;s 2027 schedule? Free for the first 20 families before January 15 &rarr;</a></p>';
-  if(!isNaN(d.gpa)){ $('rcGpaC').classList.remove('hide');
-    $('rcGpa').innerHTML='<p>GPA: <b>'+d.gpa.toFixed(2)+'</b>. College coaches recruit students, not just scores. Build the school list on both: '+nm+'&rsquo;s level, academics, goals and the kind of school '+HE+'&rsquo;ll thrive at.</p>'; }
+  // pace: two tiles and one verdict
+  var yrs=YEARS[d.grade], imp=d.last-d.diff, gap=d.gap, t1, t2, v;
+  if(gap<=0.05) t1=['✓','already at that level'];
+  else if(yrs===0) t1=[r1(gap),'strokes to go, as a senior'];
+  else t1=[r1(gap/yrs),'strokes a year needed to get there by senior fall'];
+  if(imp>0.05) t2=[r1(imp),'strokes better than a year ago'];
+  else if(imp<-0.05) t2=[r1(-imp),'strokes worse than a year ago'];
+  else t2=['0.0','change over the last year'];
+  if(yrs===0) v='Senior year: many players find their school in the spring or summer of senior year.';
+  else if(gap<=0.05){ var nx=-1; for(var k=0;k<LV.length;k++){ if(LV[k][2]<d.diff-0.05) nx=k; }
+    v = nx>=0 ? 'The next level up, '+LN(nx)+', is '+r1(d.diff-LV[nx][2])+' strokes away.' : Nm+' is at the top of the ladder. Now it&rsquo;s about everything above.';
+    if(imp<=0.05) v+=' But '+HIS+' differential didn&rsquo;t improve last year, and that has to change.'; }
+  else if(imp<=0.05) v=Nm+'&rsquo;s differential didn&rsquo;t improve last year. That&rsquo;s the first thing a plan has to change.';
+  else if(imp*yrs>=gap) v='At last year&rsquo;s pace, '+Nm+' gets there in about '+half(gap/imp)+(gap/imp>1.25?' years':' year')+'.';
+  else v='At last year&rsquo;s pace, '+Nm+' falls about '+r1(gap-imp*yrs)+' strokes short by senior fall. The plan has to speed that up.';
+  $('rcTiles').innerHTML='<div><b>'+t1[0]+'</b><span>'+t1[1]+'</span></div><div><b>'+t2[0]+'</b><span>'+t2[1]+'</span></div>';
+  $('rcVerdict').innerHTML=v;
+  // next three moves
+  var g=d.grade, key=(g==='7th or younger'||g==='8th')?'young':g, mv;
+  var sched='Make sure '+Nm+'&rsquo;s tournament schedule is right for '+HIS+' development and gets '+HIM+' noticed by the right coaches. <a href="/schedule-review">Free 2027 schedule review &rarr;</a>';
+  var ajga= d.stars===0 ? 'Earn AJGA Performance Stars on state and regional tours. Most AJGA Opens fill through them, and the cutoffs keep rising.'
+                       : 'Compare '+Nm+'&rsquo;s '+d.stars+' AJGA Performance '+(d.stars===1?'Star':'Stars')+' to last year&rsquo;s cutoffs, leave a cushion, and plan to qualify when '+HE+'&rsquo;s short.';
+  if(key==='12th') mv=TODO['12th'];
+  else mv=[TODO[key][0], sched, ajga];
+  $('rcMovesH').innerHTML=Nm+'&rsquo;s next three moves';
+  $('rcMoves').innerHTML=mv.map(function(t){return '<li>'+t.replace(/NAME/g,Nm)+'</li>';}).join('');
+  // closing
+  $('rcCtaH').innerHTML='I could be the head coach of '+Nm+'&rsquo;s golf journey.';
+  $('rcCtaP').innerHTML=(HIS.charAt(0).toUpperCase()+HIS.slice(1))+' swing coach handles the swing. I handle the other 80%: everything college coaches look for beyond the number. Together we&rsquo;d build a plan so '+HE+' gets better, has fun, and realizes '+HIS+' dream.</p><p>Tell me about '+Nm+' and I&rsquo;ll get back to you within two working days to see if we might be a good fit.';
+  $('rcCtaB').innerHTML='Tell me about '+Nm;
 }
 })();
 </script>
