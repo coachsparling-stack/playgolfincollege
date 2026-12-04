@@ -1,0 +1,44 @@
+<!-- Lighthouse Golf Parent (Kajabi): send parents who came from playgolfincollege.com back to PGIC.
+     Paste once into Kajabi site-wide footer code. Only acts when the visitor arrived with ?from=pgic
+     (the Diagnostic button on playgolfincollege.com/about). Everyone else sees the page unchanged. -->
+<style>.from-pgic #lpg-overlay,.from-pgic .diag-skip{display:none!important}.pgic-back{display:block;text-align:center;margin-top:14px;font-weight:600;color:#dfe3ec!important;text-decoration:underline}</style>
+<script>
+(function(){
+  var fromPgic=false;
+  try{
+    if(/[?&]from=pgic/.test(location.search)) sessionStorage.setItem('lgpFromPgic','1');
+    fromPgic = sessionStorage.getItem('lgpFromPgic')==='1';
+  }catch(e){ fromPgic=/[?&]from=pgic/.test(location.search); }
+  if(!fromPgic) return;
+  document.documentElement.classList.add('from-pgic');
+  var APPLY='https://www.playgolfincollege.com/apply', HOME='https://www.playgolfincollege.com/';
+
+  // Diagnostic results: "Your best next step"
+  function swapReco(){
+    var t=document.getElementById('recotier'), w=document.getElementById('recowhy'), b=document.getElementById('recobtn');
+    if(!b) return;
+    var T='Performance Coaching with Coach Spar';
+    if(t && t.textContent!==T) t.textContent=T;
+    var W='Want me working with your player directly? Tell me about your player and your family. I read every one myself and reply within two working days.';
+    if(w && w.textContent!==W) w.textContent=W;
+    if(b.textContent!=='Tell me about your player') b.textContent='Tell me about your player';
+    if(b.getAttribute('href')!==APPLY){ b.setAttribute('href',APPLY); }
+    if(!document.getElementById('pgicBack')){
+      var a=document.createElement('a'); a.id='pgicBack'; a.className='pgic-back'; a.href=HOME; a.textContent='← Back to Play Golf In College';
+      b.parentNode.insertBefore(a,b.nextSibling);
+    }
+  }
+  // Post-diagnostic video page buttons
+  function swapVideoPage(){
+    document.querySelectorAll('a').forEach(function(a){
+      var tx=(a.textContent||'').trim();
+      if(tx==='Join Foundations' && /post-diagnostic-video/.test(location.pathname)){ a.textContent='Tell me about your player'; a.href=APPLY; a.removeAttribute('target'); }
+      if(tx==='Back to Lighthouse Golf Parent'){ a.textContent='Back to Play Golf In College'; a.href=HOME; }
+    });
+  }
+  function run(){ swapReco(); swapVideoPage(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+  // The Diagnostic fills in its own text when it finishes, so re-apply ours after that.
+  try{ new MutationObserver(function(){ swapReco(); }).observe(document.body,{subtree:true,childList:true,characterData:true}); }catch(e){}
+})();
+</script>

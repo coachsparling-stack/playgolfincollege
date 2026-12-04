@@ -801,7 +801,7 @@ out = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
   <div class="eyebrow">About Coach Spar</div>
   <h1 style="margin-top:14px">I've seen junior golf from every angle.</h1>
   <p>College coach. Recruiting expert. Swing teacher. High school coach. Author. Parent of three D1 golfers.</p>
-  <div class="aboutdiag"><b>Golf parent? Are you the lighthouse, or the tugboat?</b><span>Find out in 3 minutes. Free.</span><a class="btn gold" href="https://www.lighthousegolfparent.com/#screen-intro" target="_blank" rel="noopener">Take the free Golf Parent Diagnostic</a></div>
+  <div class="aboutdiag"><b>Golf parent? Are you the lighthouse, or the tugboat?</b><span>Find out in 3 minutes. Free.</span><a class="btn gold" href="https://www.lighthousegolfparent.com/?from=pgic#screen-intro" target="_blank" rel="noopener">Take the free Golf Parent Diagnostic</a></div>
 </div><div class="pic"><img src="img/solo.jpg" alt="Coach Spar on the course"></div></div></header>
 <section class="about-page"><div class="wrap" style="padding-block:0 24px">{about_body}</div></section>
 {FOOT}
