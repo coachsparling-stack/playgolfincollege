@@ -82,20 +82,12 @@ RC_RESULT = """
     <div class="card"><h3>Where <span class="pn">your player</span> stands at every level</h3>
       <p>Typical (median) scoring differential at signing, from <span id="rcCap"></span> college signings on the Junior Golf Scoreboard list, classes of 2023 to 2027.</p>
       <table class="lv"><tr><th>Level</th><th style="text-align:right">Typical at signing</th><th style="text-align:right">Strokes to go</th></tr><tbody id="rcRows"></tbody></table>
+      <p class="note"><b>These numbers are as of signing date.</b> Numbers are normally higher when players are offered and commit.</p>
       <p class="note" id="rcGirls"></p>
     </div>
     <div class="card door"><h3>That number gets you in the door. It doesn&rsquo;t get you the offer.</h3>
       <p>A scoring differential tells a college coach whether to look. What earns the offer is everything they see once they start looking:</p>
-      <ul class="looks">
-        <li><b>Fundamentals.</b> Is the game sound enough to hold up under pressure?</li>
-        <li><b>Progression and development.</b> Is <span class="pn">your player</span> getting better every year, with room to keep going?</li>
-        <li><b>Speed.</b> Is there enough length to play the longer courses college golf is played on?</li>
-        <li><b>Coachability.</b> Do they listen, try it, and keep learning?</li>
-        <li><b>Discipline.</b> Do they show up on time, do the work nobody sees, and take care of their academics?</li>
-        <li><b>Composure.</b> Are they emotionally calm in a tournament, and do they make good decisions on the course?</li>
-        <li><b>Team fit.</b> Will they help the culture, stay out of the drama, and fit in with the players already on the team?</li>
-        <li><b>Parents.</b> What are the parents like? Coaches notice.</li>
-      </ul>
+      <ul class="looks" id="rcDoor"></ul>
       <p>These are the questions every college coach is asking about <span class="pn">your player</span>, whether you hear them or not.</p>
     </div>
     <div class="card"><h3>The pace</h3><div id="rcPace"></div></div>
@@ -170,12 +162,22 @@ function full(){
   var d=D, nm=d.name==='Your player'?'your player':esc(d.name), Nm=esc(d.name);
   var rows=''; LV.forEach(function(l){ var gap=d.diff-l[2]; rows+='<tr'+(d.target===l[1]?' class="me"':'')+'><td>'+l[0]+'</td><td class="n">'+fmt(l[2])+'</td><td class="n">'+(gap>0.05?(Math.round(gap*10)/10).toFixed(1):'At or better')+'</td></tr>'; });
   $('rcRows').innerHTML=rows;
+  $('rcDoor').innerHTML=[
+    ['Fundamentals','Is '+Nm+'&rsquo;s game sound enough to hold up under pressure?'],
+    ['Progression and development','Is '+HE+' getting better every year, with room to keep going?'],
+    ['Speed','Does '+HE+' have the length to play the longer courses college golf is played on?'],
+    ['Coachability','Does '+HE+' listen, try it, and keep learning?'],
+    ['Discipline','Does '+HE+' show up on time, do the work nobody sees, and take care of '+HIS+' academics?'],
+    ['Composure','Is '+HE+' emotionally calm during a tournament, and does '+HE+' make good decisions on the course?'],
+    ['Team fit','Will '+HE+' help the culture, stay out of the drama, and fit in with the players already on the team?'],
+    ['Parents','What are '+HIS+' parents like? Coaches notice.']
+  ].map(function(x){return '<li><b>'+x[0]+'.</b> '+x[1]+'</li>';}).join('');
   $('rcCap').textContent = NSIG+' '+WHO+'\u2019';
   $('rcGirls').textContent = d.gender==='Girl' ? 'Girls\u2019 numbers are different from boys\u2019: the gap between power-conference and other Division I schools is bigger, and Division III signings came in slightly better than Division II.' : 'Each level is about a stroke and a half to two strokes apart. In the class that just signed, not one boy worse than \u22121 signed with a power-conference school.';
   var yrs=YEARS[d.grade], p='';
   var ti=-1; LV.forEach(function(l,i){ if(d.target===l[1]) ti=i; });
   if(yrs===0){ p+='<p>'+Nm+' is a senior, so this is about the next few months, not years. Many players find their school in the spring or summer of senior year.</p>'; }
-  else { p+='<p>'+Nm+' has about <b>'+yrs+(yrs===1?' year':' years')+'</b> of development left before the fall of senior year'+(d.grade==='7th or younger'?' (more if they&rsquo;re younger)':'')+'.</p>';
+  else { p+='<p>'+Nm+' has about <b>'+yrs+(yrs===1?' year':' years')+'</b> of development left before the fall of senior year'+(d.grade==='7th or younger'?' (more if '+HE+'&rsquo;s younger)':'')+'.</p>';
     if(ti>=0){ var gap=d.diff-LV[ti][2]; if(gap>0.05){ p+='<p>To reach the typical '+LN(ti)+' level by then, '+nm+' needs to improve about <b>'+st(gap/yrs)+' a year</b>.</p>'; } }
   }
   if(!isNaN(d.last)){
