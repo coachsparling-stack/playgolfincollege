@@ -64,7 +64,7 @@ QUESTIONS = [
  ('Is my kid practicing the right way?',
   'Hitting balls isn\'t practice. There is a way any practice should work, and most kids aren\'t doing it.' + more('hitting-balls-isnt-practice')),
  ('How should we pick our tournament schedule?',
-  'Not by strength of field. Pick courses that fit your kid\'s game, where he can lower his scoring differential, that fit your calendar, travel and budget. About one event in five should be a stretch. Leave time to recover and train in between.' + more('stop-chasing-strong-fields', 'Read the full article')),
+  'Not by strength of field. Pick courses that fit your kid\'s game, where they can lower their scoring differential, that fit your calendar, travel and budget. About one event in five should be a stretch. Leave time to recover and train in between.' + more('stop-chasing-strong-fields', 'Read the full article')),
  ('How do we get into AJGA events?',
   'Most AJGA Opens fill through Performance Stars, and the cutoffs keep rising. Earn stars early on state and regional tours, compare your stars to last year\'s cutoffs, leave a cushion, and plan to qualify when you\'re short.' + more('stop-chasing-strong-fields', 'Read the full article')),
  ('What should I say after a round?',
