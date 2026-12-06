@@ -975,7 +975,7 @@ for old in _glob.glob(os.path.join(ROOT,'articles','*.html')): os.remove(old)
 _fmt=lambda d: d.strftime('%B %-d, %Y')
 _label=lambda a: (f'Lighthouse Weekly Letter &middot; Issue #{a["issue"]} &middot; ' if a.get('series')=='weekly' else '')+_fmt(a['date'])
 for a in articles:
-    url=f"{SITE_URL}/articles/{a['slug']}"; t_=a['title']+' | Coach Brad Sparling'
+    url=f"{SITE_URL}/articles/{a['slug']}"; t_=a.get('seo_title') or a['title']+' | Coach Brad Sparling'  # seo_title: the Google title only; the headline on the page stays a['title']
     ld={"@context":"https://schema.org","@type":"Article","headline":a['title'],"description":a['description'],"datePublished":a['date'].isoformat(),
         "author":{"@type":"Person","name":"Brad Sparling","url":SITE_URL+"/about"},"publisher":{"@type":"Organization","name":"Play Golf In College","logo":{"@type":"ImageObject","url":SITE_URL+"/img/logo.png"}},
         "image":SITE_URL+"/img/share.jpg","mainEntityOfPage":url}

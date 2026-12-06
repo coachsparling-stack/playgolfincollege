@@ -7,6 +7,7 @@ One file per letter: `YYYY-MM-DD-slug.html`. Top lines are settings, then a line
     date: 2026-10-25
     issue: 6
     description: One or two sentences for Google and the Articles list (under 160 characters).
+    seo_title: Optional. The title Google shows (under 60 characters, phrased the way parents search). The headline on the page stays `title`.
     ---
     <p>...</p>
 

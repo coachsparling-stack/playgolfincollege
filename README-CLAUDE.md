@@ -42,7 +42,7 @@ Pushing to `main` publishes the site automatically through Vercel (playgolfincol
   Single lesson, and Another amount.
 - The Foundations membership lives on Kajabi at https://www.lighthousegolfparent.com
 - Amazon book links are in `AMAZON` in gen.py.
-- `vercel.json` sets clean URLs.
+- `vercel.json` sets clean URLs and permanent redirects from the old WordPress addresses (Dec 2026) to the matching new pages. Keep them; add one when a page is renamed or removed.
 
 ## Content rules from Brad
 - Prices appear only on the Pay page, not on program pages.

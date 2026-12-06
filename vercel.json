@@ -1,1 +1,226 @@
-{ "cleanUrls": true, "trailingSlash": false }
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/coach-sparling",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/how-brad-sparling-built-a-college-golf-empire",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/dublin-jerome-2025-state-championship-brad-sparling",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/rates",
+      "destination": "/pay",
+      "permanent": true
+    },
+    {
+      "source": "/payment",
+      "destination": "/pay",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/apply",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/links",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/two-new-books-every-junior-golf-family-should-read",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/becoming-elite-book",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/start-here-the-top-50-mistakes-in-junior-golf",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/you-can-play-golf-in-college",
+      "destination": "/recruiting",
+      "permanent": true
+    },
+    {
+      "source": "/ncaagolfrecruiting",
+      "destination": "/recruiting",
+      "permanent": true
+    },
+    {
+      "source": "/dreaming-of-playing-on-a-college-golf-team-start-planning-as-early-as-middle-school",
+      "destination": "/recruiting",
+      "permanent": true
+    },
+    {
+      "source": "/top-5-college-golf-recruiting-mistakes-episode-3",
+      "destination": "/recruiting",
+      "permanent": true
+    },
+    {
+      "source": "/ncaa-updates-its-division-1-golf-recruiting-rules",
+      "destination": "/articles/ncaa-recruiting-is-changing",
+      "permanent": true
+    },
+    {
+      "source": "/if-you-want-to-be-an-elite-golfer",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/from-the-fairway-to-the-future",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/uploads/2026/03/From-the-Fairway-to-the-Future.pdf",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/doug-martin",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/erik-barzeski-and-dave-wedzik",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/jamie-green",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/jon-sinclair-of-sinclair-golf",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/pat-goss-director-of-golf-and-player-development-at-northwestern-university-episode-1",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/scott-fawcett",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/zac-zedrick",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/mike-small",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/interview-with-parents",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/coaching-champions",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/coaching-champions-october",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/coaching-champions-november-edition",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/coaching-champions-january",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/must-read-for-aspiring-golfers-grit-by-angela-duckworth",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/pgic-golfer-kristina-ma-in-the-drive-chip-and-putt-national-finals-at-augusta",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/ohsaapresentation",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/ohsaa-proposal",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/floridainvitational2018",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/our-tournament-travel-program-starts-this-week-in-dayton",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/play-golf-in-college-launches-new-web-site",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/news",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/news/:path*",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/tag/:path*",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/writer/:path*",
+      "destination": "/articles",
+      "permanent": true
+    }
+  ]
+}
