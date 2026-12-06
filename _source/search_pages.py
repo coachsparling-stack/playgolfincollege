@@ -90,7 +90,7 @@ def build(g):
           f'<header class="art-hero"><div class="wrap"><div class="eyebrow">{eyebrow}</div><h1 style="margin-top:12px">{h1}</h1><p>{sub}</p></div></header>\n'
           f'<section><div class="wrap"><article class="art">{body}</article>{NEXT}{g["ART_CTA"]}</div></section>\n' + g['FOOT'] + '\n</body></html>')
         open(os.path.join(g['ROOT'], fname + '.html'), 'w').write(out)
-    sch = ('<p class="short">Short answer: more scholarship money is allowed in Division I golf than there used to be. But allowed is not the same as offered. The families who do this well ask clear questions and keep the school list wide.</p>'
+    sch = ('<p class="short">Short answer: more scholarship money is allowed in Division I golf than there used to be. But allowed is not the same as offered. The families who do this well ask clear questions and keep the school list wide. <a ' + G + ' href="/articles/how-to-get-a-college-golf-scholarship">How to get a college golf scholarship &rarr;</a></p>'
            + ''.join(f'<h2>{q}</h2>{a}' for q, a in SCHOL)
            + '<p class="note">Rules change. This page was last checked in November 2026. Always confirm how a rule applies to your child with the school\'s compliance office.</p>')
     page('scholarships', 'College Golf Scholarships: How They Really Work | Coach Brad Sparling',
