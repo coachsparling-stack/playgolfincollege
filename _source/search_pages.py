@@ -45,6 +45,8 @@ SCHOL = [
 ]
 
 QUESTIONS = [
+ ('Can my kid play golf in college?',
+  'If your kid loves the game and keeps getting better, there\'s almost always a college team for them: Division I, II, III, NAIA or junior college. The real question is whether they\'ll be good enough, and the right fit, for the schools they want.' + more('how-to-play-golf-in-college', 'Read the full guide')),
  ('How do college golf scholarships work?',
   'Schools in the House settlement now have roster limits instead of scholarship caps. They can offer a scholarship to every player on the roster, but they don\'t have to. You have to ask what is really being offered. <a ' + G + ' href="/scholarships">How golf scholarships really work &rarr;</a>'),
  ('When can college golf coaches contact my kid?',
