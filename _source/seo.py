@@ -4,7 +4,7 @@ import os, re, json, html
 SITE = 'https://www.playgolfincollege.com'
 PAGES = {
  'index':        ('Play Golf In College | Coach Brad Sparling | Junior Golf Coaching & College Recruiting',
-                  'Junior golf is confusing. You need more than a swing coach. Player development, performance coaching, parent guidance and college recruiting from Coach Brad Sparling, former Duke and Ohio State coach.',
+                  "The head coach of your kid's golf journey. Coach Brad Sparling builds the plan with your family, holds your junior golfer to it every week and guides college recruiting, alongside your swing coach.",
                   'img/share.jpg', '1.0'),
  'elite':        ('Elite Junior Golf Performance Coaching | Coach Brad Sparling',
                   'Weekly performance coaching for junior golfers: practice, tournaments, mental game, parent guidance and college recruiting, run by former Duke and Ohio State coach Brad Sparling. 10 families a year.',
