@@ -474,8 +474,7 @@ footer .social a{color:var(--navy);font-weight:600;text-decoration:none;border:1
     k.target='flSink'; if(k.requestSubmit) k.requestSubmit(); else k.submit();
     try{ localStorage.setItem('pgicLetterJoined','1'); }catch(x){}
     f.style.display='none';
-    msg.textContent='Thanks, '+n+'! The report is on its way to your inbox. You can also open it right now:';
-    var gb=document.createElement('a'); gb.href='https://s3.amazonaws.com/kajabi-storefronts-production/file-uploads/sites/2148772915/downloads/e167c78-4fd-2b7c-8f67-5ecbd5641a2c_Which-College-Golf-Programs-Will-Need-More-American-Players.pdf'; gb.target='_blank'; gb.rel='noopener'; gb.textContent='Download the free report (PDF) →'; gb.style.cssText='display:block;margin-top:10px;color:var(--gold);font-weight:600;text-decoration:none'; msg.appendChild(gb);
+    msg.textContent='Thanks, '+n+'! Check your inbox. The report is on its way to '+m+'. If you don\u2019t see it in a few minutes, check your spam or promotions folder.';
     var ab=document.createElement('a'); ab.href='/apply'; ab.textContent='Want help positioning your player? Tell me about your player →'; ab.style.cssText='display:block;margin-top:10px;color:var(--gold);font-weight:600;text-decoration:none'; msg.appendChild(ab);
   });
   var url='https://www.playgolfincollege.com/report', sb=document.getElementById('flShare'), sm=document.getElementById('flShareMsg');
