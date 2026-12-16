@@ -51,6 +51,9 @@ PAGES = {
  'schedule-review': ('Free 2027 Junior Golf Tournament Schedule Review | Coach Brad Sparling',
                   'Send Coach Brad Sparling your junior golfer\'s 2027 tournament schedule and get back what he would keep, cut and add, and why. Free for the first 20 families before January 15.',
                   'img/watch.jpg', '0.6'),
+ 'stories':      ('Share a Golf Parent Story | Coach Brad Sparling',
+                  'Played college golf? Send Coach Brad Sparling a text your parent sent that you kept, your best golf parent memory or your best college golf story. Real stories only, shared with names and places changed.',
+                  'img/share.jpg', '0.5'),
  'apply-step2':  ('Apply, step 2 | Play Golf In College', None, None, None),   # not indexed
  'pay':          ('Pay | Play Golf In College', None, None, None),             # not indexed
 }
