@@ -88,7 +88,7 @@ def apply(root, extra_urls=()):
               '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Play Golf In College">',
               f'<meta property="og:url" content="{url_for(name)}">', f'<meta property="og:title" content="{e(title)}">',
               f'<meta property="og:description" content="{e(desc)}">', f'<meta property="og:image" content="{SITE}/{img}">',
-              '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:image" content="{SITE}/img/x-card.png">']
+              '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:image" content="{SITE}/{img if name=="letter" else "img/x-card.png"}">']
             if name=='index': tags.append('<meta name="google-site-verification" content="dP4-1q0FvVkhkVfF0OC6_50pNzifXGTBJ8s_JqvggkQ">')
             if name=='index': tags.append('<script type="application/ld+json">'+json.dumps(LD_INDEX)+'</script>')
             if name=='books':
