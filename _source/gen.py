@@ -958,7 +958,7 @@ def _art_head(title, desc, url, extra=''):
       f'<base href="/"><title>{e(title)}</title>\n'
       f'<meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">'
       f'<meta property="og:type" content="article"><meta property="og:site_name" content="Play Golf In College"><meta property="og:url" content="{url}">'
-      f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE_URL}/img/share.jpg"><meta name="twitter:card" content="summary_large_image">{extra}\n'
+      f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE_URL}/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}/img/x-card.png">{extra}\n'
       '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Public+Sans:wght@400;600;700&display=swap">\n'
       f'<style>{CSS}{EXTRA}{ART_CSS}</style>{VAQ}<script defer src="/_vercel/insights/script.js"></script></head><body>\n'+NAV+'\n')
 
