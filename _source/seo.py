@@ -46,7 +46,7 @@ PAGES = {
                   'Free: compare your junior golfer with more than 3,100 real college golf signings, boys and girls. See the gap to each level, the pace needed and what to do this year, from former Duke and Ohio State coach Brad Sparling.',
                   'img/shake.jpg', '0.7'),
  'report':       ('Free Report: Which College Golf Programs Will Need More American Players? | Coach Brad Sparling',
-                  'A free school-by-school count of Division I golf rosters under the proposed one-international-player limit, from former Duke and Ohio State coach Brad Sparling.',
+                  'A free school-by-school count of Division I golf rosters under the new one-international-player limit, plus a free How to Get Ready guide, from former Duke and Ohio State coach Brad Sparling.',
                   'img/share.jpg', '0.6'),
  'schedule-review': ('Free 2027 Junior Golf Tournament Schedule Review | Coach Brad Sparling',
                   'Send Coach Brad Sparling your junior golfer\'s 2027 tournament schedule and get back what he would keep, cut and add, and why. Free for the first 20 families before January 15.',
