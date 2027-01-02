@@ -151,6 +151,8 @@ footer .social a{color:var(--navy);font-weight:600;text-decoration:none;border:1
 .sec .two p+p{margin-top:14px}
 .back{display:inline-block;margin-top:10px;color:var(--gold);font-weight:600;text-decoration:none;font-size:14px}
 @media(max-width:820px){.items,.two,.pay,.booklist,.qa div{grid-template-columns:1fr}.rhythm{grid-template-columns:1fr 1fr}.bk{grid-template-columns:110px 1fr}.tabs button{padding:14px 14px 12px;font-size:13px}}
+.m-apply,.m-apply-sp{display:none}
+@media(max-width:760px){.m-apply{display:block;position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;background:var(--gold);color:#fff;text-align:center;padding:15px 18px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28);transform:translateY(160%);transition:transform .25s}.m-apply.on{transform:none}.m-apply-sp{display:block;height:84px}}
 """
 LETTER_FORM = """<form class="fl-f" id="alForm" novalidate>
 <input type="text" id="alName" placeholder="First name" autocomplete="given-name" aria-label="First name" required>
@@ -225,6 +227,11 @@ window.addEventListener('pageshow',function(){if(!location.hash){window.scrollTo
 HERO_ALT = {'call':'Coach Spar','international':'Coach Spar with his Duke golf team','foundations':'Coach Spar with a young junior golfer and his trophy','elite':'Coach Spar watching a player at a tournament','advisory':'A junior golfer hitting a tee shot','recruiting':'Coach Spar walking the course with a player','teaching':'Coach Spar congratulating a player','books':'Coach Spar holding his books Becoming Elite and Start Here'}
 HERO_IMG = {'call':'img/headshot.jpg 50% 20%','international':'img/duke.jpg 60% 30%','foundations':'img/young.jpg 50% 30%','elite':'img/watch.jpg 50% 30%','advisory':'img/swing.jpg 45% 40%','recruiting':'img/shake.jpg 50% 20%','teaching':'img/arm.jpg 50% 15%','books':'img/books-brad.jpg 50% 62%'}
 
+# Phone-only "Apply" button that slides up after the reader scrolls (articles, report, program pages)
+M_APPLY = '''<div class="m-apply-sp"></div><a class="m-apply" id="mApply" href="/apply">Tell me about your player &middot; 2 minutes</a>
+<script>(function(){var b=document.getElementById('mApply');if(!b)return;var f=false,v=0;function u(){b.classList.toggle('on',!f&&!v&&window.scrollY>window.innerHeight*0.6)}if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){v+=e.isIntersecting?1:(e.target._s?-1:0);e.target._s=e.isIntersecting});v=Math.max(v,0);u()});document.querySelectorAll('a.btn[href="/apply"]').forEach(function(a){if(!a.closest('nav'))io.observe(a)})}window.addEventListener('scroll',u,{passive:true});document.addEventListener('focusin',function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){f=true;u()}});document.addEventListener('focusout',function(){f=false;u()});u()})();</script>'''
+M_APPLY_PAGES = ('elite','advisory','recruiting','teaching','international')
+
 def page(fname, title, eyebrow, h1, sub, price, program_html, pay_html, tab1='The program', after_btns='', btns=None):
     hi = HERO_IMG.get(fname)
     img_src = hi.split()[0] if hi else ''
@@ -243,6 +250,7 @@ def page(fname, title, eyebrow, h1, sub, price, program_html, pay_html, tab1='Th
 </div><div class="pic"><img src="{img_src}" alt="{HERO_ALT.get(fname,'')}" style="object-position:{img_pos}"></div></div></header>
 <section class="pane" id="program"><div class="wrap">{program_html}</div></section>
 {FOOT}
+{M_APPLY if fname in M_APPLY_PAGES else ''}
 </body></html>'''
     open(os.path.join(ROOT,f'{fname}.html'),'w').write(out)
 
@@ -981,7 +989,7 @@ for a in articles:
         "image":SITE_URL+"/img/share.jpg","mainEntityOfPage":url}
     out=(_art_head(t_, a['description'], url, '<script type="application/ld+json">'+_json.dumps(ld)+'</script>')+
       f'<header class="art-hero"><div class="wrap"><div class="eyebrow">{_label(a)}</div><h1 style="margin-top:12px">{html.escape(a["title"])}</h1><p>By Coach Brad Sparling</p></div></header>\n'
-      f'<section><div class="wrap"><article class="art">{a["body"]}</article>{ART_CTA}<p style="max-width:720px;margin:0 auto 50px"><a class="back" href="/articles">&larr; All articles</a></p></div></section>\n'+FOOT+'\n</body></html>')
+      f'<section><div class="wrap"><article class="art">{a["body"]}</article>{ART_CTA}<p style="max-width:720px;margin:0 auto 50px"><a class="back" href="/articles">&larr; All articles</a></p></div></section>\n'+FOOT+'\n'+M_APPLY+'\n</body></html>')
     open(os.path.join(ROOT,'articles',a['slug']+'.html'),'w').write(out)
 items_html=''.join(f'<li><div class="meta">{_label(a)}</div><a class="t" href="/articles/{a["slug"]}">{html.escape(a["title"])}</a><p>{html.escape(a["description"])}</p></li>' for a in articles)
 _ai_title='Articles for Junior Golf Parents | The Lighthouse Letter | Coach Brad Sparling'
